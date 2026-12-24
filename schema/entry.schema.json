@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://docs.hgu.life/schema/entry.schema.json",
+  "title": "河地大知识库条目（Markdown frontmatter）",
+  "description": "每一条目 = 一个原子问题 / 一件事。正文固定小节规则见 migration/entry-split-plan.md，由 scripts/validate-entries.mjs 强制执行。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "title",
+    "summary",
+    "kind",
+    "category",
+    "tags",
+    "audience",
+    "updated_at",
+    "status"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "maxLength": 64,
+      "description": "全局唯一、稳定的 kebab-case 标识；与文件名一致"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 4,
+      "maxLength": 60,
+      "description": "人读标题，尽量是一个具体问题或一件事"
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 120,
+      "description": "一句话结论，用于列表、llms.txt 与检索摘要"
+    },
+    "kind": {
+      "type": "string",
+      "enum": ["faq", "guide", "notice", "essay"],
+      "description": "faq 问答 / guide 办事流程 / notice 时效通知 / essay 长文（仅少量保留）"
+    },
+    "category": {
+      "type": "string",
+      "enum": ["entrance", "study", "campus", "life", "policy", "about"],
+      "description": "一级分类，必须与所在目录一致"
+    },
+    "tags": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1, "maxLength": 20 }
+    },
+    "audience": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": ["all", "freshman", "undergraduate", "graduate"]
+      }
+    },
+    "dept": {
+      "type": "string",
+      "maxLength": 40,
+      "description": "归口部门；可空字符串表示待确认"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "expires_at": {
+      "type": ["string", "null"],
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "时效性信息的失效日期；无时效可省略或填 null"
+    },
+    "verified_by": {
+      "type": "string",
+      "maxLength": 40,
+      "description": "复核人；status=reviewed 时必填"
+    },
+    "source_url": {
+      "type": "string",
+      "maxLength": 500,
+      "description": "原始依据的 http(s) 链接；无则留空"
+    },
+    "source_title": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "status": {
+      "type": "string",
+      "enum": ["draft", "reviewed", "deprecated"],
+      "description": "只有 reviewed 会进入对外 AI 导出"
+    },
+    "related": {
+      "type": "array",
+      "maxItems": 8,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+      },
+      "description": "相关条目 id，必须存在于 content/ 中"
+    }
+  }
+}
