@@ -15,7 +15,7 @@ updated_at: 2026-12-24
 status: draft
 draft: true
 related:
-  - anti-fraud-principles
+  - anti-fraud-guide
 ---
 
 ## 结论

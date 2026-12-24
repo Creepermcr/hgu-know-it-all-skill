@@ -13,7 +13,11 @@ export default defineConfig({
       },
       sidebar: [
         { label: '入学', items: [{ autogenerate: { directory: 'entrance' } }] },
+        { label: '学习', items: [{ autogenerate: { directory: 'study' } }] },
+        { label: '校园', items: [{ autogenerate: { directory: 'campus' } }] },
         { label: '生活', items: [{ autogenerate: { directory: 'life' } }] },
+        { label: '政策', items: [{ autogenerate: { directory: 'policy' } }] },
+        { label: '关于', items: [{ autogenerate: { directory: 'about' } }] },
       ],
       social: [
         {

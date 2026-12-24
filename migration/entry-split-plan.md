@@ -2,7 +2,7 @@
 
 > 目标：把现有 25 篇文档稿拆成「一条 = 一个原子问题 / 一件事」的条目，供 `docs.hgu.life` 人读与 AI/App 调用。
 > 规范真源：`schema/entry.schema.json` + `scripts/validate-entries.mjs`；模板 `schema/entry-template.md`。
-> 当前状态：规范、校验、导出脚本已就绪；P1 已落 19 条 `draft`（entrance 17 条 + life 2 条试点），其余条目按本清单在后续批次录入。
+> 当前状态：规范、校验、导出脚本已就绪；P1 落 19 条 `draft`；2026-12-24 从社区知识库清洗迁入 79 条（见 `migration/kb-import-2026-12-24.md`），现共 87 条 `draft`，全部待人工复核。
 
 ## 1. 规则
 
