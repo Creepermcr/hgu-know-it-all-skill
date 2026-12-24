@@ -10,10 +10,10 @@ tags:
   - 工具
 audience:
   - all
-dept: ""
+dept: "学生维护工具（非官方）"
 updated_at: 2026-12-24
-status: draft
-draft: true
+verified_by: "灵宇"
+status: reviewed
 ---
 
 ## 结论
@@ -32,4 +32,5 @@ draft: true
 
 ## 依据
 
-- 旧文档《地图》（entrance/maphgu.md），原链接已更新为 map.hgu.life。
+- 旧文档《地图》（entrance/maphgu.md），原链接已更新为 <https://map.hgu.life/>；官方校园平面图见「校园导览」<https://www.hgu.edu.cn/xqzl/xydl.htm>。
+- 复核：灵宇于 2026-12-24 核验（几何地图为学生维护的非官方工具，信息以学校官网和现场标识为准）。

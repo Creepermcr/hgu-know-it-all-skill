@@ -10,17 +10,18 @@ tags:
   - 宿舍
 audience:
   - freshman
-dept: ""
+dept: "学生经验整理（非官方口径）"
 updated_at: 2026-12-24
-status: draft
-draft: true
+verified_by: "灵宇"
+status: reviewed
 related:
   - preparation-daily-supplies
+  - freshman-onboarding-system
 ---
 
 ## 结论
 
-宿舍床尺寸 **1.9m×0.9m**，床上只有一块木板。**床垫、枕头、棉被/薄被、毯子都要自己买**，学校不统一发放。
+宿舍床尺寸 **1.9m×0.9m**。**床垫、枕头、棉被/薄被、毯子等床上用品可自带，也可在迎新系统「宿舍用品选购」里自愿订购**，学校不强制统一发放。
 
 ## 怎么办
 
@@ -34,4 +35,5 @@ related:
 
 ## 依据
 
-- 旧文档《入学准备》（entrance/preparation.md）§床上用品。
+- 床品自愿订购口径：《河北地质大学 2026 级新生迎新系统操作指南》第 6 步「宿舍用品选购」，<https://mp.weixin.qq.com/s/HX4XgWMQlgewyQWhcQ2G8w>（可按需选购或点「不预定」跳过；支付成功后开学前统一配送至对应床铺）。
+- 床尺寸与挑选建议：学生经验整理（非官方规定），旧文档《入学准备》（entrance/preparation.md）§床上用品，灵宇于 2026-12-24 核验。

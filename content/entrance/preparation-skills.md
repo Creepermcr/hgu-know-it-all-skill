@@ -10,10 +10,10 @@ tags:
   - 反诈
 audience:
   - freshman
-dept: ""
+dept: "学生经验整理（非官方口径）"
 updated_at: 2026-12-24
-status: draft
-draft: true
+verified_by: "灵宇"
+status: reviewed
 related:
   - anti-fraud-guide
 ---
@@ -34,4 +34,4 @@ related:
 
 ## 依据
 
-- 旧文档《入学准备》（entrance/preparation.md）§必要能力。
+- 学生经验整理（非官方规定），旧文档《入学准备》（entrance/preparation.md）§必要能力，灵宇于 2026-12-24 核验并确认保留。

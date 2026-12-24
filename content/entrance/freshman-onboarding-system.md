@@ -16,10 +16,10 @@ tags:
 audience:
   - "freshman"
 dept: "招生办公室 / 信息中心 / 财务处"
-updated_at: 2026-11-17
+updated_at: 2026-12-24
 source_url: "https://mp.weixin.qq.com/s/HX4XgWMQlgewyQWhcQ2G8w"
-status: draft
-draft: true
+verified_by: "灵宇"
+status: reviewed
 ---
 
 ## 结论
@@ -94,5 +94,5 @@ draft: true
 
 ## 依据
 
-- 迁移自校园知识库条目 #106（2026-12-24 清洗），事实与时效待人工复核。
-- 原始链接：<https://mp.weixin.qq.com/s/HX4XgWMQlgewyQWhcQ2G8w>
+- 官方操作指南：《河北地质大学 2026 级新生迎新系统操作指南（电脑端）》（智慧河地大，2026-08-19），<https://mp.weixin.qq.com/s/HX4XgWMQlgewyQWhcQ2G8w>（8 月 20 日 8:00 开通，专升本截至 8 月 21 日 18:00、本科截至 8 月 26 日 18:00，网址、8 个步骤、信息中心马老师 15132139237、财务处齐老师 18716011781、平台技术 0311-87208406 均与原文一致）。
+- 复核：灵宇于 2026-12-24 核验（迁移自校园知识库条目 #106）。

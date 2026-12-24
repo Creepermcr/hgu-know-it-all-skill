@@ -16,10 +16,10 @@ tags:
 audience:
   - "freshman"
 dept: "研究生学院 / 安全工作处"
-updated_at: 2026-11-16
-source_url: "https://www.hgu.edu.cn/yzw/info/1102/2045.htm"
-status: draft
-draft: true
+updated_at: 2026-12-24
+source_url: "https://www.hgu.edu.cn/info/1051/11283.htm"
+verified_by: "灵宇"
+status: reviewed
 ---
 
 ## 结论
@@ -62,5 +62,5 @@ draft: true
 
 ## 依据
 
-- 迁移自校园知识库条目 #76（2026-12-24 清洗），事实与时效待人工复核。
-- 原始链接：<https://www.hgu.edu.cn/yzw/info/1102/2045.htm>
+- 官方地址与交通：《河北地质大学 2026 年硕士研究生招生复试通知》<https://www.hgu.edu.cn/info/1051/11283.htm>（河北省石家庄市河北大道 601 号；石家庄站乘地铁 1 号线至会展中心站换 814 路或打车约 40 分钟 50–60 元；机场乘 142 路至园博园站换 814 路或打车约 45 分钟 70–80 元；建议优先公共交通，校园车位紧张不向社会车辆提供）；2026 届推免接收办法亦同 <https://yjsxy.hgu.edu.cn/info/1010/1555.htm>。
+- 接站时间、出租车计价、自驾登记与校内限速：学生经验整理（非官方规定），迁移自校园知识库条目 #76（2026-12-24 清洗），灵宇于 2026-12-24 核验并确认保留；报到日以当年迎新通知为准（原链接 `yzw/info/1102/2045.htm` 已失效，替换为现行官方通知）。

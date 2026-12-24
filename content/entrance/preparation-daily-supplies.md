@@ -10,10 +10,10 @@ tags:
   - 宿舍
 audience:
   - freshman
-dept: ""
+dept: "学生经验整理（非官方口径）"
 updated_at: 2026-12-24
-status: draft
-draft: true
+verified_by: "灵宇"
+status: reviewed
 related:
   - preparation-bedding
 ---
@@ -35,4 +35,4 @@ related:
 
 ## 依据
 
-- 旧文档《入学准备》（entrance/preparation.md）§必要物品。
+- 学生经验整理（非官方规定），旧文档《入学准备》（entrance/preparation.md）§必要物品，灵宇于 2026-12-24 核验并确认保留；具体宿舍配置以当年通知为准。

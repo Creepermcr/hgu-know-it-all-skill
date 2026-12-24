@@ -16,10 +16,10 @@ tags:
 audience:
   - "freshman"
 dept: "学生工作处 / 武装部"
-updated_at: 2026-11-16
+updated_at: 2026-12-24
 source_url: "https://www.hgu.edu.cn/"
-status: draft
-draft: true
+verified_by: "灵宇"
+status: reviewed
 ---
 
 ## 结论
@@ -56,5 +56,4 @@ draft: true
 
 ## 依据
 
-- 迁移自校园知识库条目 #75（2026-12-24 清洗），事实与时效待人工复核。
-- 原始链接：<https://www.hgu.edu.cn/>
+- 学生经验整理（非官方规定），迁移自校园知识库条目 #75（2026-12-24 清洗），灵宇于 2026-12-24 核验并确认保留军训准备与减训/观训等民生细节；军训起止日期、减训条件以当年学生工作处/武装部通知为准。

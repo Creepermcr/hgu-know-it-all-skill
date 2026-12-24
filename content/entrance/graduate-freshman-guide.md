@@ -16,10 +16,10 @@ tags:
 audience:
   - "graduate"
 dept: "研究生学院"
-updated_at: 2026-11-16
-source_url: "https://www.hgu.edu.cn/yzw/info/1102/2045.htm"
-status: draft
-draft: true
+updated_at: 2026-12-24
+source_url: "https://yjsxy.hgu.edu.cn/info/1010/1600.htm"
+verified_by: "灵宇"
+status: reviewed
 ---
 
 ## 结论
@@ -77,5 +77,5 @@ draft: true
 
 ## 依据
 
-- 迁移自校园知识库条目 #78（2026-12-24 清洗），事实与时效待人工复核。
-- 原始链接：<https://www.hgu.edu.cn/yzw/info/1102/2045.htm>
+- 学费与奖助官方口径：《河北地质大学 2026 年硕士研究生招生章程》（2025-10-09）「六、学习方式、学制及收费标准」「七、奖助政策」，<https://yjsxy.hgu.edu.cn/info/1010/1600.htm>（学硕 8000、专硕 7000、MBA 24000、MEM 全日制 11200/非全 14400、MPA 全日制 15000/非全 20000；国家奖学金 20000、国家助学金 6000；2027 年章程见 <https://www.hgu.edu.cn/yzw/info/1102/2100.htm>，MEM 非全已调整为 21600，以入学当年章程为准）。
+- 学校地址见《2026 年硕士研究生招生复试通知》<https://www.hgu.edu.cn/info/1051/11283.htm>（河北大道 601 号）；报到日期、体检费 85 元、住宿费预缴 1400 元、户口党团与床品等来自原研究生新生入学须知（原链接 `yzw/info/1102/2045.htm` 已失效），灵宇于 2026-12-24 核验并保留，具体以当年研究生学院通知为准（迁移自校园知识库条目 #78）。

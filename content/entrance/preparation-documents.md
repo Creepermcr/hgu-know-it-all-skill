@@ -10,10 +10,10 @@ tags:
   - 报到
 audience:
   - freshman
-dept: ""
+dept: "学生经验整理（非官方口径）"
 updated_at: 2026-12-24
-status: draft
-draft: true
+verified_by: "灵宇"
+status: reviewed
 ---
 
 ## 结论
@@ -33,4 +33,4 @@ draft: true
 
 ## 依据
 
-- 旧文档《入学准备》（entrance/preparation.md）§必备证件，具体报到要求以录取通知书和辅导员通知为准。
+- 学生经验整理（非官方规定），旧文档《入学准备》（entrance/preparation.md）§必备证件；报到必带证件另见「新生报到那天怎么走流程」与「研究生新生入学须知」，具体以录取通知书和辅导员通知为准。灵宇于 2026-12-24 核验。

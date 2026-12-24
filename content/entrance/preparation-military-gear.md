@@ -10,10 +10,10 @@ tags:
   - 清单
 audience:
   - freshman
-dept: ""
+dept: "学生经验整理（非官方口径）"
 updated_at: 2026-12-24
-status: draft
-draft: true
+verified_by: "灵宇"
+status: reviewed
 ---
 
 ## 结论
@@ -32,4 +32,4 @@ draft: true
 
 ## 依据
 
-- 旧文档《入学准备》（entrance/preparation.md）§军训用品。
+- 学生经验整理（非官方规定），旧文档《入学准备》（entrance/preparation.md）§军训用品；军训服装由学校统一订购（见「迎新系统怎么填」第 7 步 <https://mp.weixin.qq.com/s/HX4XgWMQlgewyQWhcQ2G8w>），灵宇于 2026-12-24 核验。
