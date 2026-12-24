@@ -16,6 +16,7 @@ verified_by: ""
 source_url: ""
 source_title: ""
 status: draft
+draft: true
 related:
   - 相关条目-id
 ---

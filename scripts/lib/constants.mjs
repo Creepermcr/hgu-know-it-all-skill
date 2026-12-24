@@ -23,6 +23,7 @@ export const ALLOWED_FIELDS = [
   'source_url',
   'source_title',
   'related',
+  'draft',
 ];
 
 // 每个 kind 必须具备的二级小节；数组内的多个名字表示「至少其一」

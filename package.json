@@ -1,17 +1,18 @@
 {
-  "name": "huh-docs",
-  "version": "1.0.0",
+  "name": "maphgu-knowledgebase",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
   "scripts": {
-    "dev": "vitepress dev",
-    "build": "vitepress build",
-    "preview": "vitepress preview",
+    "dev": "astro dev",
+    "build": "astro build && node scripts/export-ai.mjs --out dist",
+    "build:preview": "astro build && node scripts/export-ai.mjs --out dist --include-drafts",
+    "preview": "astro preview",
     "validate": "node scripts/validate-entries.mjs",
     "export:ai": "node scripts/export-ai.mjs"
   },
-  "devDependencies": {
-    "vitepress": "^1.0.0"
-  },
   "dependencies": {
-    "vitepress-markdown-timeline": "^1.2.2"
+    "@astrojs/starlight": "^0.43.4",
+    "astro": "^7.5.3"
   }
 }

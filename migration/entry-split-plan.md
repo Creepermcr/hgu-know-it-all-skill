@@ -2,7 +2,7 @@
 
 > 目标：把现有 25 篇文档稿拆成「一条 = 一个原子问题 / 一件事」的条目，供 `docs.hgu.life` 人读与 AI/App 调用。
 > 规范真源：`schema/entry.schema.json` + `scripts/validate-entries.mjs`；模板 `schema/entry-template.md`。
-> 当前状态：规范、校验、导出脚本已就绪；已落 2 条试点稿（`draft`），其余条目按本清单在 P1 分批录入。
+> 当前状态：规范、校验、导出脚本已就绪；P1 已落 19 条 `draft`（entrance 17 条 + life 2 条试点），其余条目按本清单在后续批次录入。
 
 ## 1. 规则
 
@@ -12,7 +12,7 @@
   - `faq` / `guide`：`## 结论` + `## 怎么办`（说明类可用 `## 说明`）+ `## 依据`，可加 `## 去哪 / 什么时候`、`## 注意`。
   - `notice`：`## 结论` + `## 依据` + 必填 `expires_at`（涉及 deadline 时）。
   - `essay`：仅保留极少量长文（目前只有《致新生的你》候选），不混进主检索。
-- 状态流转：`draft`（可进仓库、不进对外导出）→ `reviewed`（填 `verified_by`、`dept`，进入 llms.txt / entries.json / 每条 `.md`）→ `deprecated`（保留 id 不删文件，导出自动跳过）。
+- 状态流转：`draft`（`status: draft` + `draft: true`，可进仓库、不渲染到生产站、不进对外导出）→ `reviewed`（填 `verified_by`、`dept`，删掉 `draft: true`，进入人读站与 llms.txt / entries.json / 每条 `.md`）→ `deprecated`（加回 `draft: true`，保留 id 不删文件，导出自动跳过）。
 - 时效事实（价格、时间、政策、驿站安排）必须填 `expires_at` 并在 `## 依据` 写明出处。
 - 试点条目里 `2026-12-24` 只是录入日期，复核时要改成实际核验日期。
 

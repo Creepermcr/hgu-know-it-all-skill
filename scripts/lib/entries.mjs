@@ -132,6 +132,13 @@ export function validateEntry(entry, allIds) {
       errors.push('source_url 必须为空或 http(s) 链接');
     }
   }
+  // 与 Starlight 的 draft 字段同步：非 reviewed 的条目不允许进入生产构建
+  if (data.status !== 'reviewed' && data.draft !== true) {
+    errors.push('非 reviewed 条目必须写 draft: true（Starlight 生产构建不渲染草稿）');
+  }
+  if (data.status === 'reviewed' && data.draft === true) {
+    errors.push('status=reviewed 时不能保留 draft: true');
+  }
   if (data.related !== undefined) {
     if (!Array.isArray(data.related)) {
       errors.push('related 需为 id 数组');

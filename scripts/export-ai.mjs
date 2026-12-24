@@ -61,7 +61,21 @@ eligible.sort((a, b) => {
   return ca - cb || a.data.id.localeCompare(b.data.id);
 });
 
-fs.rmSync(outDir, { recursive: true, force: true });
+// 只清理上一次自己生成的文件，不碰输出目录里已有的站点文件
+const generatedFiles = [];
+const oldManifestPath = path.join(outDir, '.export-manifest.json');
+if (fs.existsSync(oldManifestPath)) {
+  try {
+    const old = JSON.parse(fs.readFileSync(oldManifestPath, 'utf8'));
+    for (const rel of Array.isArray(old.files) ? old.files : []) {
+      if (typeof rel !== 'string' || path.isAbsolute(rel) || rel.split(/[\\/]/).includes('..')) continue;
+      const oldAbs = path.resolve(outDir, rel);
+      if (oldAbs.startsWith(outDir + path.sep) && fs.existsSync(oldAbs)) fs.unlinkSync(oldAbs);
+    }
+  } catch {
+    // 旧清单损坏就忽略，下面会覆盖新清单
+  }
+}
 fs.mkdirSync(path.join(outDir, 'api'), { recursive: true });
 
 function canonicalEntry(e) {
@@ -108,6 +122,7 @@ for (const e of eligible) {
   fs.mkdirSync(path.dirname(absOut), { recursive: true });
   const rendered = renderMarkdown(e);
   fs.writeFileSync(absOut, rendered, 'utf8');
+  generatedFiles.push(relPath);
 
   manifest.push({
     id: d.id,
@@ -148,6 +163,7 @@ for (const cat of CATEGORIES) {
   llmsLines.push('');
 }
 fs.writeFileSync(path.join(outDir, 'llms.txt'), llmsLines.join('\n'), 'utf8');
+generatedFiles.push('llms.txt');
 
 // llms-full.txt
 const fullHeader = [
@@ -159,6 +175,7 @@ const fullHeader = [
   '',
 ].join('\n');
 fs.writeFileSync(path.join(outDir, 'llms-full.txt'), fullHeader + fullParts.join('\n---\n\n'), 'utf8');
+generatedFiles.push('llms-full.txt');
 
 // api/entries.json
 const json = {
@@ -169,6 +186,12 @@ const json = {
   entries: manifest,
 };
 fs.writeFileSync(path.join(outDir, 'api', 'entries.json'), JSON.stringify(json, null, 2) + '\n', 'utf8');
+generatedFiles.push('api/entries.json');
+fs.writeFileSync(
+  path.join(outDir, '.export-manifest.json'),
+  JSON.stringify({ files: generatedFiles }, null, 2) + '\n',
+  'utf8',
+);
 
 console.log(
   `[export] 已导出 ${eligible.length} 条到 ${outDir}` +

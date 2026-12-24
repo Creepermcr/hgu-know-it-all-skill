@@ -13,6 +13,7 @@ audience:
 dept: ""
 updated_at: 2026-12-24
 status: draft
+draft: true
 ---
 
 ## 结论

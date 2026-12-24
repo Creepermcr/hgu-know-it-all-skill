@@ -96,6 +96,10 @@
       "enum": ["draft", "reviewed", "deprecated"],
       "description": "只有 reviewed 会进入对外 AI 导出"
     },
+    "draft": {
+      "type": "boolean",
+      "description": "Starlight 草稿标记：status 为 draft/deprecated 时必须为 true（生产构建隐藏），reviewed 时必须不为 true"
+    },
     "related": {
       "type": "array",
       "maxItems": 8,
