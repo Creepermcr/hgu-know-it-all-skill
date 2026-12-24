@@ -19,7 +19,7 @@ export default defineConfig({
         {
           icon: 'github',
           label: 'GitHub',
-          href: 'https://github.com/Creepermcr/LifeGuide-HGU',
+          href: 'https://github.com/Creepermcr/maphgu-knowledgebase',
         },
       ],
       head: [

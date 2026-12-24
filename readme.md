@@ -1,31 +1,45 @@
-# 河地大生活指南
+# 河地大知识库
 
-LifeGuide-HGU
+maphgu-knowledgebase
 
-你的河北大道 601 号生活指南
+河北地质大学校园知识条目库：每条 = 一个原子问题或一件事，人读顺手，AI 与 App 可直接调用。
 
-使用 VitePress 构建，基于 [Survive-HFUT](https://github.com/Survive-HFUT/survive-hfut.github.io) 改编
+使用 Astro Starlight + Pagefind 构建，导出 `llms.txt`、每条 `.md` 与 `api/entries.json`。
 
 ## 安装依赖并运行
 
-确保你已经安装了 [Node.js](https://nodejs.org/) 和 [pnpm](https://pnpm.io/)
+确保已安装 [Node.js](https://nodejs.org/) 和 [pnpm](https://pnpm.io/)。
 
 ```sh
 # 进入目录
-cd LifeGuide-HGU/
+cd maphgu-knowledgebase/
 
 # 安装依赖
 pnpm install
 
-# 启动开发服务器（默认 http://localhost:5173）
+# 启动开发服务器（默认 http://localhost:4321，草稿条目在 dev 下可见）
 pnpm run dev
 
-# 构建文档，产物输出到 .vitepress/dist
+# 校验 content/ 下的条目
+pnpm run validate
+
+# 生产构建：产物在 dist/，不渲染 draft 条目，AI 文件只导出 reviewed
 pnpm run build
 
 # 本地预览构建产物
 pnpm run preview
+
+# 含草稿的 AI 文件导出（仅本地检查用）
+pnpm run build:preview
 ```
+
+## 目录
+
+- `content/`：条目 Markdown，唯一真源
+- `schema/`：条目规范与模板
+- `scripts/`：校验与 AI 文件导出
+- `migration/`：旧文档拆分清单
+- `src/`、`astro.config.mjs`：Starlight 站点配置
 
 ## LICENSE
 
