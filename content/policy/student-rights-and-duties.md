@@ -16,10 +16,10 @@ tags:
 audience:
   - "all"
 dept: "教务处"
-updated_at: 2026-12-01
-source_url: "https://jwc.hgu.edu.cn/info/1124/3282.htm"
-status: draft
-draft: true
+updated_at: 2026-12-24
+source_url: "https://jwc.hgu.edu.cn/info/1007/1748.htm"
+verified_by: "灵宇"
+status: reviewed
 ---
 
 ## 结论
@@ -75,5 +75,6 @@ draft: true
 
 ## 依据
 
-- 迁移自校园知识库条目 #109（2026-12-24 清洗），事实与时效待人工复核。
-- 原始链接：<https://jwc.hgu.edu.cn/info/1124/3282.htm>
+- 现行学籍规定：《河北地质大学普通本科学生学籍管理规定》（冀地大〔2019〕99 号）关于学生权利与义务、入学与注册、缴费与暂缓注册的条款，教务处信息公开页 <https://jwc.hgu.edu.cn/info/1007/1748.htm>（原链接 `info/1124/3282.htm` 已失效，替换为信息公开现行页）。
+- 「欠费无法选课」亦见《关于2026年秋季学期选课的通知》<https://jwc.hgu.edu.cn/info/1004/1141.htm>；申诉时限见《河北地质大学学生违纪处分规定》<https://xsc.hgu.edu.cn/info/1076/1797.htm>。
+- 复核：灵宇于 2026-12-24 核验（迁移自校园知识库条目 #109）。

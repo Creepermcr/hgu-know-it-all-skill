@@ -16,10 +16,10 @@ tags:
 audience:
   - "all"
 dept: "学生工作处"
-updated_at: 2026-12-01
+updated_at: 2026-12-24
 source_url: "https://xsc.hgu.edu.cn/info/1076/1797.htm"
-status: draft
-draft: true
+verified_by: "灵宇"
+status: reviewed
 ---
 
 ## 结论
@@ -151,5 +151,5 @@ draft: true
 
 ## 依据
 
-- 迁移自校园知识库条目 #110（2026-12-24 清洗），事实与时效待人工复核。
-- 原始链接：<https://xsc.hgu.edu.cn/info/1076/1797.htm>
+- 官方原文：《河北地质大学学生违纪处分规定》第五、六、十五至十七、二十七、三十一、三十二、四十七至四十九条，<https://xsc.hgu.edu.cn/info/1076/1797.htm>（五档处分与 6/8/10/12 个月期限、第三十二条考试作弊分档、毕业班处分期限减至毕业日终止等均与原文一致）。
+- 复核：灵宇于 2026-12-24 核验（迁移自校园知识库条目 #110；本表只列最低档，完整条款以官方原文为准）。
