@@ -12,10 +12,10 @@ tags:
 audience:
   - "all"
 dept: "教务处"
-updated_at: 2026-11-16
-source_url: "https://jwc.hgu.edu.cn/info/1124/3282.htm"
-status: draft
-draft: true
+updated_at: 2026-12-24
+source_url: "https://jwc.hgu.edu.cn/info/1007/1748.htm"
+verified_by: "灵宇"
+status: reviewed
 ---
 
 ## 结论
@@ -59,5 +59,5 @@ draft: true
 
 ## 依据
 
-- 迁移自校园知识库条目 #63（2026-12-24 清洗），事实与时效待人工复核。
-- 原始链接：<https://jwc.hgu.edu.cn/info/1124/3282.htm>
+- 现行学籍规定：《河北地质大学普通本科学生学籍管理规定》（冀地大〔2019〕99 号）第十九条、第三十七条，教务处信息公开页 <https://jwc.hgu.edu.cn/info/1007/1748.htm>（原链接 `info/1124/3282.htm` 已失效，替换为信息公开现行页）。
+- 复核：灵宇于 2026-12-24 照官方扫描件逐条核对（迁移自校园知识库条目 #63）。
