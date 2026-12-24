@@ -16,10 +16,10 @@ tags:
 audience:
   - "all"
 dept: "安全工作处"
-updated_at: 2026-11-17
+updated_at: 2026-12-24
 source_url: "https://mp.weixin.qq.com/s/X2gnGA1L1aBit8UALKVwgg"
-status: draft
-draft: true
+verified_by: "灵宇"
+status: reviewed
 ---
 
 ## 结论
@@ -76,5 +76,5 @@ draft: true
 
 ## 依据
 
-- 迁移自校园知识库条目 #105（2026-12-24 清洗），事实与时效待人工复核。
-- 原始链接：<https://mp.weixin.qq.com/s/X2gnGA1L1aBit8UALKVwgg>
+- 官方访客预约指南（安全工作处，「平安河地大」公众号）<https://mp.weixin.qq.com/s/X2gnGA1L1aBit8UALKVwgg>。
+- 复核：灵宇于 2026-12-24 核验（迁移自校园知识库条目 #105）。

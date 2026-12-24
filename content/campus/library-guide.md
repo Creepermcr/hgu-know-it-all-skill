@@ -16,9 +16,10 @@ tags:
 audience:
   - "all"
 dept: "图书馆"
-updated_at: 2026-11-17
-status: draft
-draft: true
+updated_at: 2026-12-24
+source_url: "https://lib.hgu.edu.cn/news/web_newsDetails?cid=CfOmn6Lx9XACxQ7s&id=eea620fa-6e6a-4f08-b360-35b9c854026d&subTitle={}"
+verified_by: "灵宇"
+status: reviewed
 ---
 
 ## 结论
@@ -34,6 +35,8 @@ draft: true
 | 特色空间 | 单人学习间 **20 个**、多间研讨室、有声阅读室、廷栋书屋、朱训书屋 |
 
 还有 AI 助手「**龙宝**」，能查资源、答疑、找文献。
+
+> 以上馆舍数据、8:00–22:00 开馆时间与南门/北门刷脸入馆为官方口径；借书细则、设施位置、座位规则与学生反馈为学生经验整理，非官方规定，以馆内公告与图书馆官网为准。
 
 ## 说明
 
@@ -119,5 +122,5 @@ draft: true
 
 ## 依据
 
-- 迁移自校园知识库条目 #37（2026-12-24 清洗），事实与时效待人工复核。
-- 原始来源：旧知识库整理，未附原始链接。
+- 官方数据：《@2026 级新同学，请查收你的图书馆使用指南！》（校团委，2026），<https://lib.hgu.edu.cn/news/web_newsDetails?cid=CfOmn6Lx9XACxQ7s&id=eea620fa-6e6a-4f08-b360-35b9c854026d&subTitle={}>（5.2 万平方米、地上 7 层、4000 余座、可预约 3413 个、日均开放 14 小时/周 98 小时、20 个单人学习间、AI 助手「龙宝」、8:00–22:00、南门/北门刷脸入馆）；图书馆官网《开馆时间》<https://lib.hgu.edu.cn/navigation/web_detailspage1?id=bd3630ce-8846-4e5b-80cb-8526f2bca0e1&c_id=f8712c5e-7b30-4e02-b716-aae73d579a94&cataID=f6dade2e-2648-4688-9bf3-4b4cc3c7e8f4>。
+- 借书细则、设施位置、座位规则与学生投诉：学生经验整理（非官方规定），迁移自校园知识库条目 #37（2026-12-24 清洗），灵宇于 2026-12-24 核验并确认保留民生细节。

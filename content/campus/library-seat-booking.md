@@ -16,15 +16,17 @@ tags:
 audience:
   - "all"
 dept: "图书馆"
-updated_at: 2026-11-17
+updated_at: 2026-12-24
 source_url: "https://mp.weixin.qq.com/s/sIoQo3e6pDbh65jwxDtGOw"
-status: draft
-draft: true
+verified_by: "灵宇"
+status: reviewed
 ---
 
 ## 结论
 
 图书馆共 7 层，其中 **2～5 层阅览座位实行预约制**，约到才能坐。馆里另有**无需预约的座位**，先到先得、文明使用。
+
+> 具体规则以系统主页左上角「预约规则」及图书馆当期通知为准。
 
 ## 说明
 
@@ -98,5 +100,5 @@ draft: true
 
 ## 依据
 
-- 迁移自校园知识库条目 #107（2026-12-24 清洗），事实与时效待人工复核。
-- 原始链接：<https://mp.weixin.qq.com/s/sIoQo3e6pDbh65jwxDtGOw>
+- 官方座位预约规则：智慧河地大/图书馆推文 <https://mp.weixin.qq.com/s/sIoQo3e6pDbh65jwxDtGOw>；入口与预约方式亦见校团委《@2026 级新同学，请查收你的图书馆使用指南！》<https://lib.hgu.edu.cn/news/web_newsDetails?cid=CfOmn6Lx9XACxQ7s&id=eea620fa-6e6a-4f08-b360-35b9c854026d&subTitle={}>（企业微信→智慧河地大→图书馆座位预约，或图书馆官网→座位预约）。
+- 复核：灵宇于 2026-12-24 核验（迁移自校园知识库条目 #107）。

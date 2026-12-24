@@ -16,10 +16,10 @@ tags:
 audience:
   - "all"
 dept: "博物馆"
-updated_at: 2026-11-16
+updated_at: 2026-12-24
 source_url: "https://www.hgu.edu.cn/info/1049/11135.htm"
-status: draft
-draft: true
+verified_by: "灵宇"
+status: reviewed
 ---
 
 ## 结论
@@ -63,5 +63,5 @@ draft: true
 
 ## 依据
 
-- 迁移自校园知识库条目 #83（2026-12-24 清洗），事实与时效待人工复核。
-- 原始链接：<https://www.hgu.edu.cn/info/1049/11135.htm>
+- 官方新闻：《河北地质大学 2025 年十大新闻》第九条「河北地质大学博物馆新馆落成」（2026-01-01），<https://www.hgu.edu.cn/info/1049/11135.htm>（建筑面积 30656 平方米、展厅逾 15000 平方米、馆藏 50000 余件、九大常设展区、镇馆之宝均与原文一致）；第七、八条亦印证季强教授获未来科学大奖与「龙人」入选《科学》年度十大科学突破。
+- 复核：灵宇于 2026-12-24 核验（迁移自校园知识库条目 #83）。
