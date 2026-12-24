@@ -15,10 +15,10 @@ tags:
 audience:
   - "freshman"
 dept: "学生工作处"
-updated_at: 2026-11-16
+updated_at: 2026-12-24
 source_url: "https://www.hgu.edu.cn/"
-status: draft
-draft: true
+verified_by: "灵宇"
+status: reviewed
 ---
 
 ## 结论
@@ -58,5 +58,5 @@ draft: true
 
 ## 依据
 
-- 迁移自校园知识库条目 #74（2026-12-24 清洗），事实与时效待人工复核。
-- 原始链接：<https://www.hgu.edu.cn/>
+- 学生经验整理（非官方规定），迁移自校园知识库条目 #74（2026-12-24 清洗），灵宇于 2026-12-24 核验并确认保留生活费区间与省钱建议。
+- 食堂单价与扫码支付见「食堂能不能用微信支付宝、1953 商业街有什么」及官方《2026 年硕士研究生招生复试通知》<https://www.hgu.edu.cn/info/1051/11283.htm>；奖助学金与勤工助学见「奖助学金怎么评」等条目。

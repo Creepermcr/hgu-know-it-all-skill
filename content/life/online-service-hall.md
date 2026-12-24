@@ -16,10 +16,10 @@ tags:
 audience:
   - "all"
 dept: "信息中心"
-updated_at: 2026-11-17
-source_url: "https://mp.weixin.qq.com/s/SPJzPSWpf2heX-MkdjIZcA"
-status: draft
-draft: true
+updated_at: 2026-12-24
+source_url: "https://xxzx.hgu.edu.cn/info/1012/1686.htm"
+verified_by: "灵宇"
+status: reviewed
 ---
 
 ## 结论
@@ -77,5 +77,6 @@ draft: true
 
 ## 依据
 
-- 迁移自校园知识库条目 #100（2026-12-24 清洗），事实与时效待人工复核。
-- 原始链接：<https://mp.weixin.qq.com/s/SPJzPSWpf2heX-MkdjIZcA>
+- 官方办事清单：《智慧地大一网通办服务一览表》（信息中心，2026-04-13），<https://xxzx.hgu.edu.cn/info/1012/1686.htm>（通过智慧地大搜索栏直接输入事项名称或关键词定位办理入口；咨询信息中心马老师 15132139237）。
+- 信息中心服务热线与分线电话见「各部门官网与电话」及信息中心官网 <http://xxzx.hgu.edu.cn/bmgk/bmjj.htm>（校园网服务热线 0311-87208411）。
+- 复核：灵宇于 2026-12-24 核验（迁移自校园知识库条目 #100；原微信链接实际指向心理咨询中心服务指南，已更正为信息中心官方页面）。

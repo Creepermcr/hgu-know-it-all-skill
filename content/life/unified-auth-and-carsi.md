@@ -16,10 +16,10 @@ tags:
 audience:
   - "freshman"
 dept: "信息中心"
-updated_at: 2026-11-17
+updated_at: 2026-12-24
 source_url: "https://xxzx.hgu.edu.cn/info/1031/1228.htm"
-status: draft
-draft: true
+verified_by: "灵宇"
+status: reviewed
 ---
 
 ## 结论
@@ -88,5 +88,6 @@ CARSI 里可用资源共 **166 种**（信息中心 2026 年 4 月口径），�
 
 ## 依据
 
-- 迁移自校园知识库条目 #82（2026-12-24 清洗），事实与时效待人工复核。
-- 原始链接：<https://xxzx.hgu.edu.cn/info/1031/1228.htm>
+- 官方 CARSI 说明书：《CARSI 使用说明书》（信息中心，2023-05-26），<https://xxzx.hgu.edu.cn/info/1031/1228.htm>（PC 端融合门户 my.hgu.edu.cn →「学在地大」→ CARSI，移动端企业微信 → 工作台 → 智慧地大 → CARSI；校购 5 项：中国知网、读秀、WILEY 电子书数据库、EPS 数据平台、Web of Science，另有 16 项免费与 129 种试用资源，合计 150 项）。
+- 统一认证激活操作说明见 <https://xdjy.hgu.edu.cn/info/1036/1665.htm>；CARSI 资源总数「166 种（2026 年 4 月口径）」为后续更新口径，以 CARSI 资源页当期列表为准。
+- 复核：灵宇于 2026-12-24 核验（迁移自校园知识库条目 #82）。

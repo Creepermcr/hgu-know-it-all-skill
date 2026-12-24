@@ -15,10 +15,10 @@ tags:
 audience:
   - "all"
 dept: "信息中心"
-updated_at: 2026-11-17
+updated_at: 2026-12-24
 source_url: "https://mp.weixin.qq.com/s/KzstblQJLyV4S8y3zldJbQ"
-status: draft
-draft: true
+verified_by: "灵宇"
+status: reviewed
 ---
 
 ## 结论
@@ -62,5 +62,5 @@ draft: true
 
 ## 依据
 
-- 迁移自校园知识库条目 #101（2026-12-24 清洗），事实与时效待人工复核。
-- 原始链接：<https://mp.weixin.qq.com/s/KzstblQJLyV4S8y3zldJbQ>
+- 官方指南：《河北地质大学企业微信更改绑定手机号码操作指南》（智慧河地大，2026-08-01），<https://mp.weixin.qq.com/s/KzstblQJLyV4S8y3zldJbQ>（两步顺序不能颠倒；须在原手机号登录企微状态下操作，切勿先退出「河北地质大学」企业微信账号；信息中心 0311-87208411）。
+- 复核：灵宇于 2026-12-24 核验（迁移自校园知识库条目 #101）。

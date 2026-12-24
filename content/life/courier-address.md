@@ -9,10 +9,10 @@ tags:
   - 地址
 audience:
   - all
-dept: ""
+dept: "学生经验整理"
 updated_at: 2026-12-24
-status: draft
-draft: true
+verified_by: "灵宇"
+status: reviewed
 ---
 
 ## 结论
@@ -31,4 +31,5 @@ draft: true
 
 ## 依据
 
-- 由旧文档《快递》（life/couriers.md）拆分，驿站与投递安排待按最新情况核验。
+- 学校地址「河北省石家庄市河北大道 601 号 河北地质大学新校区」见《河北地质大学 2026 年硕士研究生招生复试通知》<https://www.hgu.edu.cn/info/1051/11283.htm> 与各学院通知；「各部门官网与电话」办事高频入口亦同。
+- 邮编 052161 与补宿舍楼号的建议：学生经验整理（非官方规定），由旧文档《快递》（life/couriers.md）拆分，灵宇于 2026-12-24 核验。

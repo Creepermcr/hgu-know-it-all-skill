@@ -16,10 +16,10 @@ tags:
 audience:
   - "all"
 dept: "信息中心"
-updated_at: 2026-11-17
+updated_at: 2026-12-24
 source_url: "https://mp.weixin.qq.com/s/85eOzgIwNULitoG34IEgUg"
-status: draft
-draft: true
+verified_by: "灵宇"
+status: reviewed
 ---
 
 ## 结论
@@ -56,5 +56,5 @@ draft: true
 
 ## 依据
 
-- 迁移自校园知识库条目 #104（2026-12-24 清洗），事实与时效待人工复核。
-- 原始链接：<https://mp.weixin.qq.com/s/85eOzgIwNULitoG34IEgUg>
+- 官方电子身份码指南：<https://mp.weixin.qq.com/s/85eOzgIwNULitoG34IEgUg>（信息中心）；信息中心办公电话 0311-87207661。
+- 复核：灵宇于 2026-12-24 核验（迁移自校园知识库条目 #104）。

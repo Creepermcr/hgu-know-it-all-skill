@@ -16,10 +16,10 @@ tags:
 audience:
   - "all"
 dept: "信息中心"
-updated_at: 2026-11-17
+updated_at: 2026-12-24
 source_url: "https://mp.weixin.qq.com/s/otz1a4KaYmfr9rbqjenj0w"
-status: draft
-draft: true
+verified_by: "灵宇"
+status: reviewed
 ---
 
 ## 结论
@@ -63,5 +63,5 @@ draft: true
 
 ## 依据
 
-- 迁移自校园知识库条目 #102（2026-12-24 清洗），事实与时效待人工复核。
-- 原始链接：<https://mp.weixin.qq.com/s/otz1a4KaYmfr9rbqjenj0w>
+- 官方指南：《河北地质大学学生申请和使用教育邮箱指南》（智慧河地大，2026-08-28），<https://mp.weixin.qq.com/s/otz1a4KaYmfr9rbqjenj0w>（智慧地大→一网通办「办在地大」或搜索「校园邮箱申请」、`学号@hgu.edu.cn`、官网右上角邮箱图标登录、首次改密绑安全手机、强密码四类组合、别名默认发件、咨询 87208403）。
+- 复核：灵宇于 2026-12-24 核验（迁移自校园知识库条目 #102）。

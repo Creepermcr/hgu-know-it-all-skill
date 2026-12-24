@@ -16,9 +16,9 @@ tags:
 audience:
   - "all"
 dept: "信息中心"
-updated_at: 2026-11-17
-status: draft
-draft: true
+updated_at: 2026-12-24
+verified_by: "灵宇"
+status: reviewed
 ---
 
 ## 结论
@@ -103,5 +103,5 @@ draft: true
 
 ## 依据
 
-- 迁移自校园知识库条目 #31（2026-12-24 清洗），事实与时效待人工复核。
-- 原始来源：旧知识库整理，未附原始链接。
+- 交叉核实的官方口径：HGU-WiFi-S 见校团委《@2026级新同学，请查收你的图书馆使用指南！》<https://lib.hgu.edu.cn/news/web_newsDetails?cid=CfOmn6Lx9XACxQ7s&id=eea620fa-6e6a-4f08-b360-35b9c854026d&subTitle={}>；信息中心学生校园网/宽带/校园卡专线 0311-87207017、教二楼 402 等见「各部门官网与电话」（来源 <https://mp.weixin.qq.com/s/gy-cIpaqHJUBC98pbg-gYQ>）；考试信号屏蔽器见学习通《新生入学教育》第五章「安全教育 1」口径。
+- 套餐价格、宿舍网速体验与外卖平台：**学生经验整理（非官方规定）**，迁移自校园知识库条目 #31（2026-12-24 清洗），灵宇于 2026-12-24 核验并确认保留民生细节。
