@@ -1,4 +1,4 @@
-// 生成 docs.hgu.life 单页宣传页（含知识库数据统计看板）
+// 生成 docs.hgu.life 单页宣传页（含知识库数据情况看板）
 // 输入依赖：dist/api/entries.json（由 scripts/export-ai.mjs 生成）；同时把 public/ 静态资源复制到产物目录。
 // 用法：node scripts/build-site.mjs [--out dist]
 import fs from 'node:fs';
@@ -85,19 +85,21 @@ const catRows = CATS.map(([key, label, desc], i) => {
   const pct = Math.round((n / maxCat) * 100);
   return `<div class="bar-row">
   <div class="bar-head"><span class="bar-name">${label}</span><span class="bar-num">${n} 条</span></div>
-  <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+  <div class="bar-track"><div class="bar-fill" style="width:${pct}%;transition-delay:${i * 70}ms"></div></div>
   <div class="bar-desc">${desc}</div>
 </div>`;
 }).join('\n');
 
-const srcRows = srcMeta.map(([key, label, hint]) => {
+const srcRows = srcMeta.map(([key, label, hint], i) => {
   const n = srcCounts[key];
   const pct = Math.round((n / srcTotal) * 100);
   return `<div class="src-row">
   <div class="bar-head"><span class="bar-name">${label}<em>${hint}</em></span><span class="bar-num">${n} 条</span></div>
-  <div class="bar-track"><div class="bar-fill alt" style="width:${pct}%"></div></div>
+  <div class="bar-track"><div class="bar-fill alt" style="width:${pct}%;transition-delay:${i * 70}ms"></div></div>
 </div>`;
 }).join('\n');
+
+const githubIcon = `<svg class="gh-icon" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>`;
 
 const html = `<!DOCTYPE html>
 <html lang="zh-CN">
@@ -118,7 +120,6 @@ const html = `<!DOCTYPE html>
 :root {
   color-scheme: light;
   --canvas: #f3f4fb;
-  --canvas-2: #eef0fa;
   --paper: rgba(255, 255, 255, .74);
   --paper-solid: #fbfbff;
   --ink: #23263c;
@@ -128,7 +129,6 @@ const html = `<!DOCTYPE html>
   --accent-dark: #474b85;
   --accent-soft: #e7e8f7;
   --tag-bg: rgba(255, 255, 255, .55);
-  --tag-ink: #62678c;
   --btn-bg: #5b5f9e;
   --btn-bg-hover: #474b85;
   --btn-ink: #ffffff;
@@ -150,7 +150,6 @@ const html = `<!DOCTYPE html>
   :root {
     color-scheme: dark;
     --canvas: #14161f;
-    --canvas-2: #181b27;
     --paper: rgba(35, 38, 58, .68);
     --paper-solid: #1e2132;
     --ink: #e9eaf6;
@@ -160,7 +159,6 @@ const html = `<!DOCTYPE html>
     --accent-dark: #c7cbf8;
     --accent-soft: rgba(124, 130, 196, .2);
     --tag-bg: rgba(124, 130, 196, .1);
-    --tag-ink: #b0b5d8;
     --btn-bg: #7b81d0;
     --btn-bg-hover: #8f95de;
     --btn-ink: #ffffff;
@@ -186,33 +184,35 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .ambient-blue { top: 70px; right: -80px; background: var(--ambient-a); }
 .ambient-purple { top: 420px; left: -110px; width: 220px; height: 220px; background: var(--ambient-b); }
 
-.hero { padding: 64px 0 42px; text-align: center; }
-.hero-inner { display: flex; max-width: 620px; flex-direction: column; align-items: center; margin-inline: auto; }
-.hero-icon { width: 138px; height: 138px; object-fit: contain; filter: drop-shadow(0 12px 26px var(--icon-shadow)); }
-.hero-kicker { margin: 16px 0 0; color: var(--muted); font-size: 12px; letter-spacing: .08em; }
-h1 { margin: 8px 0 10px; font-size: clamp(40px, 7vw, 58px); font-weight: 650; letter-spacing: -.07em; line-height: 1.12; }
+.hero { padding: 64px 0 40px; }
+.hero-top { display: grid; grid-template-columns: minmax(0, 1fr) 300px; align-items: center; gap: 36px; max-width: 840px; margin: 0 auto; }
+.hero-copy { text-align: left; }
+.hero-art { display: flex; justify-content: center; }
+.hero-icon { width: 280px; height: 280px; max-width: 100%; object-fit: contain; filter: drop-shadow(0 16px 34px var(--icon-shadow)); }
+h1 { margin: 0 0 12px; font-size: clamp(40px, 5.6vw, 62px); font-weight: 650; letter-spacing: -.07em; line-height: 1.1; }
 .hero-subtitle { margin: 0; color: var(--muted); font-size: 16px; }
-.hero-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 18px; }
-.hero-tag { padding: 5px 11px; border: 1px solid var(--line); border-radius: 999px; color: var(--tag-ink); background: var(--tag-bg); font-size: 11px; }
-.hero-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px; margin-top: 24px; }
-.download-link { display: inline-flex; min-height: 40px; align-items: center; gap: 7px; padding: 0 17px; border: 1px solid transparent; border-radius: 999px; color: var(--btn-ink); background: var(--btn-bg); font-size: 12.5px; font-weight: 600; transition: background 170ms ease, transform 170ms ease; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 12px; margin-top: 26px; }
+.download-link { display: inline-flex; min-height: 40px; align-items: center; gap: 7px; padding: 0 18px; border: 1px solid transparent; border-radius: 999px; color: var(--btn-ink); background: var(--btn-bg); font-size: 12.5px; font-weight: 600; transition: background 170ms ease, transform 170ms ease; }
 .download-link:hover { transform: translateY(-1px); background: var(--btn-bg-hover); }
-.text-link { display: inline-flex; align-items: center; gap: 5px; color: var(--muted); font-size: 12.5px; transition: color 160ms ease; }
-.text-link:hover { color: var(--ink); }
+.gh-link { display: inline-flex; min-height: 40px; align-items: center; gap: 7px; padding: 0 18px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); background: var(--tag-bg); font-size: 12.5px; font-weight: 600; transition: border-color 170ms ease, transform 170ms ease, color 170ms ease; }
+.gh-link:hover { transform: translateY(-1px); border-color: var(--accent); color: var(--accent-dark); }
+.gh-icon { flex: 0 0 auto; }
 
-.howto { width: 100%; max-width: 660px; margin: 30px auto 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; text-align: left; }
+.howto-block { margin-top: 38px; text-align: center; }
+.howto-title { margin: 0 0 12px; font-size: 14px; font-weight: 600; letter-spacing: -.01em; }
+.howto { width: 100%; max-width: 720px; margin: 0 auto; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; text-align: left; }
 .howto li { display: flex; gap: 10px; align-items: flex-start; padding: 13px 14px; border: 1px solid var(--line); border-radius: 15px; background: var(--paper); box-shadow: 0 10px 26px var(--card-shadow); }
 .howto .num { display: grid; flex: 0 0 auto; width: 22px; height: 22px; place-items: center; border-radius: 7px; color: var(--accent-dark); background: var(--accent-soft); font: 600 11px var(--mono); }
 .howto .step-text { color: var(--ink); font-size: 12px; line-height: 1.55; }
 
-.dashboard { padding: 14px 0 46px; }
+.dashboard { padding: 14px 0 42px; }
 .section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px 20px; margin-bottom: 16px; }
 .section-title { margin: 0; font-size: 22px; font-weight: 620; letter-spacing: -.05em; }
-.section-note { color: var(--muted); font-size: 11px; }
 .stat-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
 .stat-card { display: flex; flex-direction: column; gap: 2px; padding: 16px 17px 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); box-shadow: 0 12px 30px var(--card-shadow); }
 .stat-value { font-size: 30px; font-weight: 650; letter-spacing: -.045em; line-height: 1.15; font-variant-numeric: tabular-nums; }
 .stat-value small { margin-left: 2px; font-size: 12px; font-weight: 550; color: var(--muted); letter-spacing: 0; }
+.stat-value .num { display: inline-block; }
 .stat-value.is-date { font-size: 21px; padding-top: 8px; }
 .stat-label { color: var(--muted); font-size: 11.5px; }
 .panel-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 12px; }
@@ -225,7 +225,8 @@ h1 { margin: 8px 0 10px; font-size: clamp(40px, 7vw, 58px); font-weight: 650; le
 .bar-name em { margin-left: 6px; font-style: normal; font-weight: 400; color: var(--muted); font-size: 10.5px; }
 .bar-num { color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .bar-track { height: 7px; border-radius: 99px; background: var(--track); overflow: hidden; }
-.bar-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--bar-a), var(--bar-b)); }
+.bar-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--bar-a), var(--bar-b)); transform-origin: left center; transition: transform 1.05s cubic-bezier(.22, .82, .25, 1); }
+html.js .bar-fill:not(.grown) { transform: scaleX(0); }
 .bar-fill.alt { background: linear-gradient(90deg, var(--bar-alt-a), var(--bar-alt-b)); }
 .bar-desc { margin-top: 4px; color: var(--muted); font-size: 10.5px; }
 .panel-foot { margin: 4px 0 8px; padding-top: 10px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 10.5px; }
@@ -234,56 +235,66 @@ h1 { margin: 8px 0 10px; font-size: clamp(40px, 7vw, 58px); font-weight: 650; le
 .fineprint a { color: var(--accent-dark); }
 .fineprint a:hover { text-decoration: underline; }
 
-@media (max-width: 760px) {
+@media (max-width: 820px) {
   .wrap { width: calc(100% - 32px); }
-  .hero { padding: 46px 0 32px; }
-  .hero-icon { width: 112px; height: 112px; }
+  .hero { padding: 38px 0 30px; }
+  .hero-top { grid-template-columns: 1fr; gap: 16px; }
+  .hero-art { order: -1; }
+  .hero-icon { width: 148px; height: 148px; }
+  .hero-copy { text-align: center; }
+  .hero-actions { justify-content: center; }
   .howto { grid-template-columns: 1fr; max-width: 420px; }
   .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .panel-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 460px) {
-  .hero { padding-top: 38px; }
   h1 { font-size: 42px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
 </style>
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 <div class="ambient ambient-blue" aria-hidden="true"></div>
 <div class="ambient ambient-purple" aria-hidden="true"></div>
 <main>
   <section class="hero">
-    <div class="wrap hero-inner">
-      <img class="hero-icon" src="/icon.png" width="138" height="138" alt="河地大万事通">
-      <p class="hero-kicker">河北地质大学</p>
-      <h1>河地大万事通</h1>
-      <p class="hero-subtitle">校园信息，随手可查；交给 AI，也查得明白。</p>
-      <div class="hero-tags" aria-label="知识库信息"><span class="hero-tag">${entries.length} 条已复核内容</span><span class="hero-tag">支持 AI Skill</span><span class="hero-tag">非官方 · 学生整理</span></div>
-      <div class="hero-actions">
-        <a class="download-link" href="/hgu-know-it-all.md" download><span aria-hidden="true">↓</span> 下载 Skill</a>
-        <a class="text-link" href="https://github.com/Creepermcr/hgu-know-it-all-skill" target="_blank" rel="noopener noreferrer">查看 GitHub <span aria-hidden="true">↗</span></a>
+    <div class="wrap">
+      <div class="hero-top">
+        <div class="hero-copy">
+          <h1>河地大万事通</h1>
+          <p class="hero-subtitle">校园信息，随手可查；交给 AI，也查得明白。</p>
+          <div class="hero-actions">
+            <a class="download-link" href="/hgu-know-it-all.md" download><span aria-hidden="true">↓</span> 下载 Skill</a>
+            <a class="gh-link" href="https://github.com/Creepermcr/hgu-know-it-all-skill" target="_blank" rel="noopener noreferrer">${githubIcon} 查看 GitHub</a>
+          </div>
+        </div>
+        <div class="hero-art">
+          <img class="hero-icon" src="/icon.png" width="280" height="280" alt="河地大万事通">
+        </div>
       </div>
-      <ol class="howto" aria-label="使用教程">
-        <li><span class="num" aria-hidden="true">1</span><span class="step-text">下载 Skill 文件</span></li>
-        <li><span class="num" aria-hidden="true">2</span><span class="step-text">打开你常用的 AI 聊天工具</span></li>
-        <li><span class="num" aria-hidden="true">3</span><span class="step-text">把 Skill 文件上传到对话框，然后直接提出你的问题即可</span></li>
-      </ol>
+      <div class="howto-block">
+        <h2 class="howto-title">如何使用Skill？</h2>
+        <ol class="howto" aria-label="使用教程">
+          <li><span class="num" aria-hidden="true">1</span><span class="step-text">下载 Skill 文件</span></li>
+          <li><span class="num" aria-hidden="true">2</span><span class="step-text">打开你常用的 AI 聊天工具</span></li>
+          <li><span class="num" aria-hidden="true">3</span><span class="step-text">把 Skill 文件上传到对话框，然后直接提出你的问题即可</span></li>
+        </ol>
+      </div>
     </div>
   </section>
 
   <section class="dashboard" id="data">
     <div class="wrap">
       <div class="section-head">
-        <h2 class="section-title">知识库数据看板</h2>
-        <span class="section-note">构建时实时统计 · 与 llms.txt、api/entries.json 同步</span>
+        <h2 class="section-title">知识库数据情况</h2>
       </div>
       <div class="stat-grid">
-        <div class="stat-card"><span class="stat-value">${entries.length}<small>条</small></span><span class="stat-label">已复核条目（全部 reviewed）</span></div>
-        <div class="stat-card"><span class="stat-value">${depts.size}<small>个</small></span><span class="stat-label">归口 / 涉及单位</span></div>
-        <div class="stat-card"><span class="stat-value">${srcCounts.official}<small>条</small></span><span class="stat-label">直接附学校官网来源</span></div>
+        <div class="stat-card"><span class="stat-value"><span class="num" data-count="${entries.length}">${entries.length}</span><small>条</small></span><span class="stat-label">已复核条目（全部 reviewed）</span></div>
+        <div class="stat-card"><span class="stat-value"><span class="num" data-count="${depts.size}">${depts.size}</span><small>个</small></span><span class="stat-label">归口 / 涉及单位</span></div>
+        <div class="stat-card"><span class="stat-value"><span class="num" data-count="${srcCounts.official}">${srcCounts.official}</span><small>条</small></span><span class="stat-label">直接附学校官网来源</span></div>
         <div class="stat-card"><span class="stat-value is-date">${esc(latestDate)}</span><span class="stat-label">最近一次内容更新</span></div>
       </div>
       <div class="panel-grid">
@@ -304,6 +315,57 @@ h1 { margin: 8px 0 10px; font-size: clamp(40px, 7vw, 58px); font-weight: 650; le
 
   <p class="fineprint wrap">非官方项目，内容由学生整理与复核，正式手续与政策以学校最新通知为准 · 内容采用 CC BY-SA 4.0 许可 · <a href="https://github.com/Creepermcr/hgu-know-it-all-skill" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="/llms.txt">llms.txt</a> · <a href="/api/entries.json">entries.json</a></p>
 </main>
+<script>
+(function () {
+  'use strict';
+  var root = document.getElementById('data');
+  if (!root) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+
+  function animateNumbers() {
+    var nums = root.querySelectorAll('[data-count]');
+    for (var i = 0; i < nums.length; i++) {
+      (function (el) {
+        var target = parseInt(el.getAttribute('data-count'), 10) || 0;
+        if (reduce || !window.requestAnimationFrame) { el.textContent = String(target); return; }
+        var start = null;
+        var dur = 950;
+        el.textContent = '0';
+        function tick(ts) {
+          if (start === null) start = ts;
+          var p = Math.min(1, (ts - start) / dur);
+          el.textContent = String(Math.round(target * easeOut(p)));
+          if (p < 1) window.requestAnimationFrame(tick);
+        }
+        window.requestAnimationFrame(tick);
+      })(nums[i]);
+    }
+  }
+
+  function growBars() {
+    var bars = root.querySelectorAll('.bar-fill');
+    for (var i = 0; i < bars.length; i++) bars[i].classList.add('grown');
+  }
+
+  var started = false;
+  function start() {
+    if (started) return;
+    started = true;
+    animateNumbers();
+    growBars();
+  }
+
+  if (reduce || !('IntersectionObserver' in window)) { start(); return; }
+  var io = new IntersectionObserver(function (list) {
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].isIntersecting) { start(); io.disconnect(); break; }
+    }
+  }, { threshold: 0.15 });
+  io.observe(root);
+})();
+</script>
 </body>
 </html>
 `;
