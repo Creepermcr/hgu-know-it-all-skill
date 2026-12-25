@@ -40,13 +40,6 @@ const sourceType = (e) => {
   if (/^https?:\/\/([a-z0-9.-]*\.)?mp\.weixin\.qq\.com/i.test(u)) return 'wechat';
   return 'other';
 };
-const sourceMeta = {
-  official: { label: '学校官网 / 院系站点', hint: '官方来源' },
-  wechat: { label: '微信公众号推文', hint: '多为学校官方公众号' },
-  student: { label: '学生经验整理', hint: '非官方口径' },
-  other: { label: '其他出处', hint: '项目归档等' },
-};
-
 const byCat = CATS.map(([k]) => entries.filter((e) => e.category === k).length);
 const srcCounts = { official: 0, wechat: 0, student: 0, other: 0 };
 for (const e of entries) srcCounts[sourceType(e)]++;
@@ -61,23 +54,11 @@ for (const e of entries) {
     depts.add(d);
   }
 }
-const tags = new Set();
-for (const e of entries) for (const t of e.tags || []) tags.add(t);
-const kinds = { faq: 0, guide: 0, notice: 0, essay: 0 };
-for (const e of entries) if (e.kind in kinds) kinds[e.kind]++;
-
 const dates = entries.map((e) => e.updated_at).filter(Boolean).sort();
 const latestDate = dates[dates.length - 1] || '';
 const recent = [...entries]
   .sort((a, b) => String(b.updated_at).localeCompare(String(a.updated_at)) || a.title.localeCompare(b.title, 'zh-CN'))
   .slice(0, 6);
-const expiring = entries.filter((e) => e.expires_at).length;
-
-const skillBytes = fs.existsSync(path.join(outDir, 'hgu-know-it-all.md'))
-  ? fs.statSync(path.join(outDir, 'hgu-know-it-all.md')).size
-  : 0;
-const skillKb = skillBytes ? Math.max(1, Math.round(skillBytes / 1024)) : 0;
-
 const esc = (s) =>
   String(s ?? '')
     .replace(/&/g, '&amp;')
@@ -85,350 +66,344 @@ const esc = (s) =>
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
 
-// ---------- 片段 ----------
-const maxCat = Math.max(...byCat, 1);
-const catRows = CATS.map(([k, label, desc], i) => {
-  const n = byCat[i];
-  const pct = Math.round((n / maxCat) * 100);
-  return `<div class="bar-row">
-  <div class="bar-head"><span class="bar-name">${label}</span><span class="bar-num">${n} 条</span></div>
-  <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
-  <div class="bar-desc">${desc}</div>
-</div>`;
+// ---------- 页面片段 ----------
+const catTiles = CATS.map(([key, label], index) => {
+  const count = byCat[index];
+  return `<button class="category-tile" type="button" data-category="${key}" aria-label="浏览${label}分类，${count}条">
+    <span class="category-label">${label}<span class="category-arrow" aria-hidden="true">↗</span></span>
+    <span class="category-count">${String(count).padStart(2, '0')} 条</span>
+  </button>`;
 }).join('\n');
 
-const srcTotal = entries.length || 1;
-const srcCards = Object.keys(sourceMeta).map((k) => {
-  const n = srcCounts[k];
-  const meta = sourceMeta[k];
-  return `<div class="src-card">
-  <div class="src-top"><span class="src-label">${meta.label}</span><span class="src-num">${n}</span></div>
-  <div class="bar-track sm"><div class="bar-fill alt" style="width:${Math.round((n / srcTotal) * 100)}%"></div></div>
-  <div class="src-hint">${meta.hint}</div>
-</div>`;
-}).join('\n');
-
-const recentRows = recent.map((e) => `<li>
-  <a class="recent-link" href="/${esc(e.category)}/${esc(e.id)}.md" target="_blank" rel="noopener">
-    <span class="recent-title">${esc(e.title)}</span>
-    <span class="recent-meta"><span class="chip">${esc(catLabel[e.category] || e.category)}</span>${esc(e.updated_at)}</span>
-  </a>
-</li>`).join('\n');
-
-const catLegend = CATS.map(([k, label, desc]) =>
-  `<div class="legend-item"><b>${label} <span class="legend-count">${entries.filter((e) => e.category === k).length}</span></b><span>${desc}</span></div>`
-).join('\n');
+const entryIndexJson = JSON.stringify(entries.map((entry) => ({
+  id: entry.id,
+  title: entry.title,
+  summary: entry.summary,
+  category: entry.category,
+  tags: entry.tags || [],
+  path: entry.path || `/${entry.category}/${entry.id}.md`,
+  updated_at: entry.updated_at,
+})))
+  .replace(/</g, '\\u003c')
+  .replace(/\u2028/g, '\\u2028')
+  .replace(/\u2029/g, '\\u2029');
 
 const html = `<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>河地大万事通 · 河北地质大学校园知识库 Skill</title>
-<meta name="description" content="河地大万事通（HGU Know-It-All）：把河北地质大学校园知识库打包成一份给 AI 用的 Markdown Skill。${entries.length} 条已复核条目，带结论、步骤与来源，交给任意 AI 即可查校园事务。">
+<meta name="theme-color" content="#f8f7f3">
+<title>河地大万事通 · 河北地质大学校园知识库</title>
+<meta name="description" content="河北地质大学校园知识库：${entries.length} 条已复核的学习、校园和生活指南，支持直接搜索并查看条目原文。">
 <link rel="icon" href="/favicon.ico">
 <link rel="alternate" type="text/markdown" href="/hgu-know-it-all.md" title="河地大万事通 Skill">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="知识库目录">
 <style>
-:root{
-  --bg:#f6f6fb; --card:#ffffff; --text:#1b1b2f; --muted:#5c5c78; --border:#e5e5ef;
-  --accent:#4f46e5; --accent-2:#6366f1; --accent-soft:rgba(79,70,229,.08); --ok:#047857;
-  --code-bg:#eef0f8; --shadow:0 10px 30px rgba(30,30,80,.08);
+:root {
+  color-scheme: light;
+  --canvas: #f1f6f4;
+  --paper: rgba(255, 255, 255, .72);
+  --paper-solid: #fbfdfb;
+  --ink: #263437;
+  --muted: #72817f;
+  --line: #dce7e3;
+  --accent: #5f7e76;
+  --accent-dark: #46675f;
+  --accent-soft: #e4efeb;
+  --blue-soft: #e1edf1;
+  --green-soft: #e4eee5;
+  --yellow-soft: #f1eedf;
+  --width: 940px;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
-@media (prefers-color-scheme: dark){
-  :root{
-    --bg:#0e0f1a; --card:#17182b; --text:#eef0ff; --muted:#a0a0c0; --border:#2a2c48;
-    --accent:#818cf8; --accent-2:#a5b4fc; --accent-soft:rgba(129,140,248,.12); --ok:#34d399;
-    --code-bg:#22243c; --shadow:0 10px 30px rgba(0,0,0,.35);
-  }
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 78px; }
+body { position: relative; overflow-x: hidden; margin: 0; background: var(--canvas); color: var(--ink); font: 15px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+button, input { font: inherit; }
+a { color: inherit; text-decoration: none; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.wrap { width: min(var(--width), calc(100% - 42px)); margin-inline: auto; }
+.ambient { position: fixed; z-index: -1; width: 250px; height: 250px; border-radius: 50%; filter: blur(48px); opacity: .48; pointer-events: none; }
+.ambient-blue { top: 70px; right: -80px; background: var(--blue-soft); }
+.ambient-green { top: 360px; left: -110px; width: 220px; height: 220px; background: var(--green-soft); }
+.top { position: sticky; z-index: 5; top: 0; border-bottom: 1px solid color-mix(in srgb, var(--line) 82%, transparent); background: color-mix(in srgb, var(--canvas) 82%, transparent); backdrop-filter: blur(16px); }
+.top-in { display: flex; height: 64px; align-items: center; justify-content: space-between; }
+.brand { display: inline-flex; align-items: center; gap: 9px; font-size: 14px; font-weight: 650; letter-spacing: -.035em; }
+.brand-mark { display: grid; width: 29px; height: 29px; place-items: center; border: 1px solid #ccdcd6; border-radius: 10px; color: var(--accent-dark); background: rgba(255,255,255,.45); font-family: Georgia, serif; font-size: 15px; }
+.navlinks { display: flex; align-items: center; gap: 14px; color: var(--muted); font-size: 12px; }
+.navlinks a { transition: color 160ms ease, transform 160ms ease; }
+.navlinks a:hover { color: var(--ink); }
+.nav-cta { padding: 7px 12px; border: 1px solid #cbded7; border-radius: 999px; color: var(--accent-dark) !important; background: rgba(255,255,255,.5); }
+.nav-cta:hover { transform: translateY(-1px); background: var(--paper-solid); }
+.hero { position: relative; padding: 66px 0 40px; text-align: center; }
+.hero-inner { display: flex; max-width: 620px; flex-direction: column; align-items: center; margin-inline: auto; }
+.hero-symbol { display: grid; width: 62px; height: 62px; place-items: center; border: 1px solid #cbded7; border-radius: 21px; color: var(--accent-dark); background: rgba(255,255,255,.48); box-shadow: 0 12px 32px rgba(91, 119, 110, .09); font-family: Georgia, serif; font-size: 28px; }
+.hero-kicker { margin: 17px 0 0; color: var(--muted); font-size: 12px; letter-spacing: .08em; }
+h1 { margin: 10px 0 12px; font-size: clamp(42px, 7vw, 64px); font-weight: 650; letter-spacing: -.09em; line-height: 1.12; }
+.hero-subtitle { margin: 0; color: var(--muted); font-size: 16px; }
+.hero-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 18px; }
+.hero-tag { padding: 5px 11px; border: 1px solid var(--line); border-radius: 999px; color: #647572; background: rgba(255,255,255,.48); font-size: 11px; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px; margin-top: 24px; }
+.download-link { display: inline-flex; min-height: 39px; align-items: center; gap: 7px; padding: 0 16px; border: 1px solid var(--accent); border-radius: 999px; color: white; background: var(--accent); font-size: 12px; font-weight: 600; transition: background 170ms ease, border-color 170ms ease, transform 170ms ease; }
+.download-link:hover { transform: translateY(-1px); border-color: var(--accent-dark); background: var(--accent-dark); }
+.text-link { display: inline-flex; align-items: center; gap: 5px; color: var(--muted); font-size: 12px; transition: color 160ms ease; }
+.text-link:hover { color: var(--ink); }
+.lookup-section { padding: 0 0 44px; }
+.lookup-card { max-width: 720px; margin-inline: auto; padding: 14px; border: 1px solid var(--line); border-radius: 22px; background: var(--paper); box-shadow: 0 18px 50px rgba(73, 101, 94, .07); backdrop-filter: blur(16px); }
+.search-box { display: flex; min-height: 54px; align-items: center; gap: 11px; padding: 0 15px; border: 1px solid #d4e2dd; border-radius: 15px; background: rgba(255,255,255,.75); transition: border-color 150ms ease, box-shadow 150ms ease; }
+.search-box:focus-within { border-color: #9bb9ad; box-shadow: 0 0 0 4px rgb(95 126 118 / 9%); }
+.search-icon { flex: 0 0 auto; color: var(--accent); }
+.search-box input { width: 100%; min-width: 0; padding: 10px 0; border: 0; outline: 0; color: var(--ink); background: transparent; font-size: 14px; }
+.search-box input::placeholder { color: #a3b0ad; }
+.key-hint { padding: 2px 6px; border: 1px solid var(--line); border-radius: 6px; color: #9aa9a5; font: 10px var(--mono); }
+.filters { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 2px 4px; }
+.filter-chip { min-height: 28px; padding: 3px 10px; border: 1px solid transparent; border-radius: 999px; color: var(--muted); background: transparent; cursor: pointer; font-size: 11px; transition: background 150ms ease, color 150ms ease, border-color 150ms ease; }
+.filter-chip:hover { border-color: var(--line); color: var(--ink); }
+.filter-chip[aria-pressed="true"] { color: var(--accent-dark); background: var(--accent-soft); }
+.result-label { min-height: 21px; margin: 10px 4px 3px; color: var(--muted); font-size: 10.5px; }
+.results { display: grid; gap: 1px; }
+.result-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; padding: 11px 9px; border-top: 1px solid #e9f0ed; border-radius: 9px; transition: background 150ms ease, transform 150ms ease; }
+.result-item:hover { background: rgba(246, 250, 248, .9); transform: translateX(2px); }
+.result-title { grid-column: 1; font-size: 13px; font-weight: 560; line-height: 1.45; }
+.result-summary { grid-column: 1; display: -webkit-box; overflow: hidden; color: var(--muted); font-size: 10.5px; line-height: 1.55; -webkit-box-orient: vertical; -webkit-line-clamp: 1; }
+.result-meta { grid-column: 2; grid-row: 1 / span 2; color: #8b9a96; font-size: 10px; white-space: nowrap; }
+.empty-results { padding: 20px 10px; color: var(--muted); text-align: center; font-size: 12px; }
+.library-section { padding: 43px 0 56px; border-top: 1px solid var(--line); }
+.section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; margin-bottom: 17px; }
+.section-title { margin: 0; font-size: 22px; font-weight: 620; letter-spacing: -.06em; }
+.section-action { color: var(--muted); font-size: 11px; transition: color 160ms ease; }
+.section-action:hover { color: var(--ink); }
+.category-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.category-tile { display: flex; min-height: 82px; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 14px 15px; border: 1px solid var(--line); border-radius: 16px; color: var(--ink); background: rgba(255,255,255,.45); text-align: left; cursor: pointer; transition: background 170ms ease, border-color 170ms ease, transform 170ms ease; }
+.category-tile:hover { border-color: #c5dad2; background: rgba(255,255,255,.8); transform: translateY(-2px); }
+.category-label { display: flex; width: 100%; align-items: center; justify-content: space-between; font-size: 14px; font-weight: 570; }
+.category-arrow { color: #9baaa6; font-size: 12px; transition: color 160ms ease, transform 160ms ease; }
+.category-tile:hover .category-arrow { transform: translate(2px, -2px); color: var(--accent-dark); }
+.category-count { color: var(--muted); font: 11px var(--mono); }
+.recent-block { max-width: 720px; margin: 33px auto 0; }
+.recent { display: grid; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.recent-item { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 12px; align-items: center; padding: 12px 2px; border-bottom: 1px solid #e5eeea; transition: color 160ms ease, padding 160ms ease; }
+.recent-item:hover { padding-inline: 6px; color: var(--accent-dark); }
+.recent-name { overflow: hidden; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.recent-info { color: #8b9a96; font-size: 10px; white-space: nowrap; }
+.ai-strip { padding: 0 0 54px; }
+.ai-card { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 19px 21px; border: 1px solid var(--line); border-radius: 18px; background: rgba(255,255,255,.47); }
+.ai-kicker { display: block; margin-bottom: 3px; color: var(--accent); font: 10px var(--mono); letter-spacing: .12em; }
+.ai-title { margin: 0; font-size: 16px; font-weight: 590; letter-spacing: -.035em; }
+.ai-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 10px; }
+.ai-actions .download-link { min-height: 34px; padding-inline: 13px; }
+.copy-button { min-height: 34px; padding: 0 12px; border: 1px solid #cbded7; border-radius: 999px; color: var(--accent-dark); background: rgba(255,255,255,.55); cursor: pointer; font-size: 11px; transition: background 150ms ease, border-color 150ms ease; }
+.copy-button:hover { border-color: #abc8bc; background: var(--paper-solid); }
+.copy-button.copy-ok { border-color: #a9c7b9; color: var(--accent-dark); }
+.footer { padding: 17px 0 22px; border-top: 1px solid var(--line); color: var(--muted); font-size: 10.5px; }
+.foot-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 18px; }
+.foot-links { display: flex; flex-wrap: wrap; gap: 15px; }
+.foot-links a { transition: color 160ms ease; }
+.foot-links a:hover { color: var(--ink); }
+@media (max-width: 760px) {
+  .wrap { width: calc(100% - 32px); }
+  .hero { padding: 49px 0 32px; }
+  .lookup-card { border-radius: 18px; }
+  .library-section { padding-top: 37px; }
+  .category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ai-card { align-items: flex-start; flex-direction: column; }
+  .ai-actions { justify-content: flex-start; }
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 system-ui,-apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
-a{color:var(--accent);text-decoration:none}
-a:hover{text-decoration:underline}
-.wrap{max-width:1060px;margin:0 auto;padding:0 22px}
-code{background:var(--code-bg);padding:.12em .4em;border-radius:6px;font-size:.9em;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-header.top{position:sticky;top:0;z-index:20;backdrop-filter:blur(12px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--border)}
-.top-in{display:flex;align-items:center;justify-content:space-between;height:58px}
-.brand{display:flex;align-items:center;gap:9px;font-weight:700;color:var(--text);letter-spacing:.2px}
-.brand .dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 0 0 4px var(--accent-soft)}
-.navlinks{display:flex;gap:20px;font-size:14px}
-.navlinks a{color:var(--muted)}
-.navlinks a:hover{color:var(--accent);text-decoration:none}
-@media(max-width:640px){.navlinks{display:none}}
-
-.hero{padding:72px 0 46px;background:
-  radial-gradient(900px 380px at 8% -10%,var(--accent-soft),transparent 65%),
-  radial-gradient(700px 320px at 95% 0%,rgba(16,185,129,.09),transparent 62%)}
-.badge{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--accent);background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 22%,transparent);padding:5px 13px;border-radius:999px;margin-bottom:20px}
-.hero h1{margin:0 0 6px;font-size:clamp(34px,5.4vw,56px);line-height:1.15;letter-spacing:-.5px}
-.hero h1 .en{display:block;font-size:.32em;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-top:12px}
-.hero .lead{font-size:clamp(16px,2vw,19px);color:var(--muted);max-width:720px;margin:20px 0 30px}
-.hero .lead b{color:var(--text)}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:26px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:12px;font-weight:600;font-size:15px;border:1px solid transparent;cursor:pointer;transition:.15s;font-family:inherit}
-.btn:hover{transform:translateY(-1px);text-decoration:none}
-.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;box-shadow:0 8px 22px color-mix(in srgb,var(--accent) 32%,transparent)}
-.btn.ghost{background:var(--card);border-color:var(--border);color:var(--text)}
-.btn.small{padding:8px 14px;font-size:13.5px;border-radius:10px}
-.hero-stats{display:flex;flex-wrap:wrap;gap:10px 28px;color:var(--muted);font-size:14px}
-.hero-stats b{color:var(--text);font-size:19px;margin-right:4px;font-variant-numeric:tabular-nums}
-
-section{padding:54px 0}
-section.alt{background:color-mix(in srgb,var(--card) 55%,var(--bg));border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
-h2{font-size:clamp(22px,3vw,30px);margin:0 0 8px;letter-spacing:-.2px}
-.sub{color:var(--muted);margin:0 0 30px;max-width:720px}
-.kicker{font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
-
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-@media(max-width:800px){.steps{grid-template-columns:1fr}}
-.step{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;box-shadow:var(--shadow)}
-.step .n{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-weight:800;font-size:14px;margin-bottom:12px}
-.step h3{margin:0 0 6px;font-size:17px}
-.step p{margin:0;color:var(--muted);font-size:14.5px}
-
-.prompt-box{margin-top:18px;background:var(--card);border:1px dashed color-mix(in srgb,var(--accent) 35%,var(--border));border-radius:14px;padding:16px 18px}
-.prompt-box .lbl{font-size:12.5px;color:var(--muted);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.prompt-box pre{margin:0;white-space:pre-wrap;word-break:break-word;font:14px/1.75 ui-monospace,SFMono-Regular,Menlo,Consolas,"Microsoft YaHei",monospace;color:var(--text)}
-
-.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:26px}
-@media(max-width:820px){.stats-grid{grid-template-columns:repeat(2,1fr)}}
-.stat{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px 20px 16px;box-shadow:var(--shadow)}
-.stat .v{font-size:32px;font-weight:800;line-height:1.1;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
-.stat .v small{font-size:14px;font-weight:600;color:var(--muted);margin-left:3px}
-.stat .k{color:var(--muted);font-size:13.5px;margin-top:6px}
-
-.panels{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}
-@media(max-width:880px){.panels{grid-template-columns:1fr}}
-.panel{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:22px 22px 10px;box-shadow:var(--shadow)}
-.panel h3{margin:0 0 4px;font-size:16px}
-.panel .p-sub{color:var(--muted);font-size:13px;margin:0 0 18px}
-.bar-row{margin-bottom:16px}
-.bar-head{display:flex;justify-content:space-between;font-size:14px;margin-bottom:5px}
-.bar-name{font-weight:600}
-.bar-num{color:var(--muted);font-variant-numeric:tabular-nums}
-.bar-track{height:8px;border-radius:99px;background:var(--code-bg);overflow:hidden}
-.bar-track.sm{height:6px}
-.bar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
-.bar-fill.alt{background:linear-gradient(90deg,#0ea5e9,#22c55e)}
-.bar-desc{color:var(--muted);font-size:12.5px;margin-top:4px}
-.src-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
-.src-card{border:1px solid var(--border);border-radius:12px;padding:11px 12px;background:color-mix(in srgb,var(--bg) 55%,var(--card))}
-.src-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.src-label{font-size:12.5px;color:var(--muted)}
-.src-num{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
-.src-hint{font-size:11.5px;color:var(--muted);margin-top:5px}
-.recent{list-style:none;margin:0;padding:0}
-.recent li{border-top:1px solid var(--border)}
-.recent li:first-child{border-top:0}
-.recent-link{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:10px 0;color:var(--text)}
-.recent-link:hover{text-decoration:none;color:var(--accent)}
-.recent-title{font-size:14px;line-height:1.5}
-.recent-meta{flex:none;font-size:12px;color:var(--muted);white-space:nowrap;display:inline-flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums}
-.chip{font-size:11px;padding:1px 7px;border-radius:99px;background:var(--accent-soft);color:var(--accent);font-weight:600}
-
-.legend{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-@media(max-width:760px){.legend{grid-template-columns:1fr 1fr}}
-.legend-item{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:13px 15px;display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
-.legend-item b{color:var(--text);font-size:14.5px;display:flex;justify-content:space-between;gap:8px}
-.legend-count{color:var(--accent);font-variant-numeric:tabular-nums}
-
-.table-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow)}
-table{border-collapse:collapse;width:100%;font-size:14px}
-th,td{text-align:left;padding:12px 18px;border-bottom:1px solid var(--border);vertical-align:top}
-tr:last-child td{border-bottom:0}
-th{font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;background:color-mix(in srgb,var(--bg) 55%,var(--card))}
-td:first-child{white-space:nowrap;font-weight:600}
-td code{white-space:nowrap}
-
-.note{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:12px;padding:16px 20px;color:var(--muted);font-size:14px}
-.note b{color:var(--text)}
-
-footer{padding:34px 0 46px;border-top:1px solid var(--border);color:var(--muted);font-size:13.5px}
-.foot-in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
-.foot-links{display:flex;flex-wrap:wrap;gap:18px}
-.copy-ok{color:var(--ok)!important}
-</style>
+@media (max-width: 460px) {
+  .top-in { height: 58px; }
+  .navlinks a[href="#lookup"] { display: none; }
+  .brand { font-size: 13px; }
+  .hero { padding-top: 40px; }
+  h1 { font-size: 45px; }
+  .hero-subtitle { font-size: 15px; }
+  .hero-actions { gap: 13px; }
+  .search-box { min-height: 50px; }
+  .key-hint { display: none; }
+  .result-item { grid-template-columns: minmax(0, 1fr); gap: 3px; }
+  .result-meta { grid-column: 1; grid-row: auto; }
+  .recent-item { grid-template-columns: minmax(0,1fr); gap: 2px; }
+  .category-tile { min-height: 76px; padding: 13px; }
+  .ai-actions { width: 100%; }
+  .ai-actions .download-link, .copy-button { flex: 1; justify-content: center; }
+  .foot-in { display: grid; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}</style>
 </head>
 <body>
+<div class="ambient ambient-blue" aria-hidden="true"></div>
+<div class="ambient ambient-green" aria-hidden="true"></div>
 <header class="top">
   <div class="wrap top-in">
-    <a class="brand" href="#"><span class="dot"></span>河地大万事通</a>
-    <nav class="navlinks">
-      <a href="#how">怎么用</a>
-      <a href="#data">数据看板</a>
-      <a href="#ask">能问什么</a>
-      <a href="#api">数据入口</a>
-      <a href="https://github.com/Creepermcr/hgu-know-it-all-skill" target="_blank" rel="noopener">GitHub</a>
+    <a class="brand" href="#top" aria-label="河地大万事通，返回首页"><span class="brand-mark" aria-hidden="true">山</span><span>河地大万事通</span></a>
+    <nav class="navlinks" aria-label="页面导航">
+      <a href="#lookup">查找</a>
+      <a class="nav-cta" href="/hgu-know-it-all.md" download>下载 Skill</a>
     </nav>
   </div>
 </header>
-
-<main>
+<main id="top">
   <section class="hero">
-    <div class="wrap">
-      <span class="badge">河北地质大学 · 校园知识库 · 非官方项目</span>
-      <h1>河地大万事通<span class="en">HGU Know-It-All Skill</span></h1>
-      <p class="lead">把河北地质大学校园里的<a href="#data">${entries.length} 条</a>校务与生活知识，打包成<b>一份 Markdown Skill</b>。下载后丢给任何问答 AI，它就知道怎么查：<b>先查库，再回答；官方来源给官方链接，学生经验如实说明非官方；查不到就直说不编造。</b></p>
-      <div class="cta">
-        <a class="btn primary" href="/hgu-know-it-all.md" download>⬇ 下载 Skill（Markdown${skillKb ? ' · ' + skillKb + ' KB' : ''}）</a>
-        <button class="btn ghost" id="copy-prompt" data-copy="请先阅读我给你的《河地大万事通》Skill 文件（hgu-know-it-all.md），严格按里面的规则查询和回答；回答时不要给知识库链接，只给官方来源或注明非官方来源。我的问题是：">复制给 AI 的开场白</button>
-        <a class="btn ghost" href="https://github.com/Creepermcr/hgu-know-it-all-skill" target="_blank" rel="noopener">GitHub 仓库</a>
-      </div>
-      <div class="hero-stats">
-        <span><b>${entries.length}</b>条已复核条目</span>
-        <span><b>${depts.size}</b>个归口 / 涉及单位</span>
-        <span><b>${tags.size}</b>个标签</span>
-        <span>最近更新 <b style="font-size:14px">${esc(latestDate)}</b></span>
+    <div class="wrap hero-inner">
+      <div class="hero-symbol" aria-hidden="true">山</div>
+      <p class="hero-kicker">河北地质大学</p>
+      <h1>河地大万事通</h1>
+      <p class="hero-subtitle">校园信息，随时可查。</p>
+      <div class="hero-tags" aria-label="知识库信息"><span class="hero-tag">${entries.length} 条内容</span><span class="hero-tag">支持 AI Skill</span></div>
+      <div class="hero-actions">
+        <a class="download-link" href="/hgu-know-it-all.md" download><span aria-hidden="true">↓</span> 下载 Skill</a>
+        <a class="text-link" href="#lookup">开始查找 <span aria-hidden="true">↘</span></a>
       </div>
     </div>
   </section>
-
-  <section id="how" class="alt">
+  <section class="lookup-section" id="lookup">
     <div class="wrap">
-      <div class="kicker">How it works</div>
-      <h2>三步用上</h2>
-      <p class="sub">不需要装 App，不需要 API Key，不需要注册。只要有能联网（或用内嵌索引）的问答 AI。</p>
-      <div class="steps">
-        <div class="step">
-          <div class="n">1</div>
-          <h3>下载 skill 文件</h3>
-          <p>一个 <code>hgu-know-it-all.md</code>（约 ${skillKb || '30'} KB）。里面有查询规则、回答格式、来源判定和 ${entries.length} 条内嵌索引。</p>
-        </div>
-        <div class="step">
-          <div class="n">2</div>
-          <h3>丢给任意 AI</h3>
-          <p>上传文件、直接粘贴全文，或放进支持 Agent Skills 的客户端（Claude / ChatGPT / Cursor / Codex 等）。</p>
-        </div>
-        <div class="step">
-          <div class="n">3</div>
-          <h3>直接问校园事务</h3>
-          <p>能联网的 AI 会自己去知识库抓对应条目；不能联网的会用内嵌索引兜底，并请你贴入原文。</p>
-        </div>
-      </div>
-      <div class="prompt-box">
-        <div class="lbl">
-          <span>开场白（先发这段，再问问题）</span>
-          <button class="btn ghost small" id="copy-prompt2" data-copy="请先阅读我给你的《河地大万事通》Skill 文件（hgu-know-it-all.md），严格按里面的规则查询和回答；回答时不要给知识库链接，只给官方来源或注明非官方来源。我的问题是：">复制</button>
-        </div>
-        <pre>请先阅读我给你的《河地大万事通》Skill 文件（hgu-know-it-all.md），严格按里面的规则查询和回答；回答时不要给知识库链接，只给官方来源或注明非官方来源。我的问题是：…</pre>
+      <div class="lookup-card" aria-label="搜索校园知识库">
+        <label class="search-box" for="entry-search"><svg class="search-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.6"/><path d="m16 16 4.1 4.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><input id="entry-search" type="search" maxlength="120" placeholder="搜索宿舍、选课、校园网……" autocomplete="off" aria-controls="search-results" aria-label="搜索校园知识库条目"><span class="key-hint" aria-hidden="true">⌕</span></label>
+        <div class="filters" role="group" aria-label="筛选知识库分类"><button class="filter-chip" type="button" data-filter="all" aria-pressed="true">全部</button>${CATS.map(([key, label]) => `<button class="filter-chip" type="button" data-filter="${key}" aria-pressed="false">${label}</button>`).join('')}</div>
+        <p class="result-label" id="result-count" aria-live="polite">最近更新</p>
+        <div class="results" id="search-results" role="list"></div>
       </div>
     </div>
   </section>
-
-  <section id="data">
+  <section class="library-section" id="library">
     <div class="wrap">
-      <div class="kicker">Knowledge Dashboard</div>
-      <h2>知识库数据看板</h2>
-      <p class="sub">以下数字在每次构建时从条目文件实时统计，和线上 <code>llms.txt</code>、<code>api/entries.json</code> 完全一致。</p>
-      <div class="stats-grid">
-        <div class="stat"><div class="v">${entries.length}<small>条</small></div><div class="k">已复核条目（全部 reviewed）</div></div>
-        <div class="stat"><div class="v">${depts.size}<small>个</small></div><div class="k">归口 / 涉及单位</div></div>
-        <div class="stat"><div class="v">${srcCounts.official}<small>条</small></div><div class="k">直接附学校官网来源链接</div></div>
-        <div class="stat"><div class="v">${esc(latestDate)}</div><div class="k">最近一次内容更新（${kinds.faq} 问答 · ${kinds.guide} 指南）</div></div>
-      </div>
-
-      <div class="panels">
-        <div class="panel">
-          <h3>分类分布</h3>
-          <p class="p-sub">6 个分类，共 ${entries.length} 条${expiring ? '；其中 ' + expiring + ' 条带有效期（有效期至）' : ''}</p>
-          ${catRows}
-        </div>
-        <div class="panel">
-          <h3>来源结构</h3>
-          <p class="p-sub">回答时 AI 会按这里区分官方与非官方口径</p>
-          <div class="src-grid">
-            ${srcCards}
-          </div>
-          <h3 style="margin-top:6px">最近更新</h3>
-          <p class="p-sub">点击查看该条的 Markdown 原文</p>
-          <ul class="recent">
-            ${recentRows}
-          </ul>
-        </div>
+      <div class="section-heading"><h2 class="section-title">浏览分类</h2><a class="section-action" href="/llms.txt">查看完整目录 ↗</a></div>
+      <div class="category-grid">${catTiles}</div>
+      <div class="recent-block">
+        <div class="section-heading"><h2 class="section-title">最近更新</h2><span class="section-action">${esc(latestDate)}</span></div>
+        <ul class="recent">${recent.map((entry) => `<li><a class="recent-item" href="/${esc(entry.category)}/${esc(entry.id)}.md"><span class="recent-name">${esc(entry.title)}</span><span class="recent-info">${esc(catLabel[entry.category] || entry.category)} · ${esc(entry.updated_at)}</span></a></li>`).join('')}</ul>
       </div>
     </div>
   </section>
-
-  <section id="ask" class="alt">
+  <section class="ai-strip" id="use">
     <div class="wrap">
-      <div class="kicker">What you can ask</div>
-      <h2>能问什么</h2>
-      <p class="sub">每条都是「结论 + 怎么办 + 依据」的原子条目，适合直接问具体问题。</p>
-      <div class="legend">
-        ${catLegend}
-      </div>
-    </div>
-  </section>
-
-  <section id="api">
-    <div class="wrap">
-      <div class="kicker">Endpoints</div>
-      <h2>数据入口（给 AI 与开发者）</h2>
-      <p class="sub">整站是纯静态文件 + 一个只读开放接口，没有登录，没有 API Key 门槛（有匿名限流）。</p>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>入口</th><th>地址</th><th>说明</th></tr></thead>
-          <tbody>
-            <tr><td>Skill 文件</td><td><a href="/hgu-know-it-all.md"><code>/hgu-know-it-all.md</code></a></td><td>给 AI 的使用说明 + ${entries.length} 条内嵌索引，本文推荐入口</td></tr>
-            <tr><td>全量目录</td><td><a href="/llms.txt"><code>/llms.txt</code></a></td><td>全部条目标题、一句话摘要与 <code>.md</code> 链接</td></tr>
-            <tr><td>结构化元数据</td><td><a href="/api/entries.json"><code>/api/entries.json</code></a></td><td>JSON：id / category / tags / audience / updated_at / path / content_hash，便于增量同步</td></tr>
-            <tr><td>单条全文</td><td><code>/&lt;category&gt;/&lt;id&gt;.md</code></td><td>每条一个 Markdown 文件，含元信息与依据</td></tr>
-            <tr><td>全文合订</td><td><a href="/llms-full.txt"><code>/llms-full.txt</code></a></td><td>全部条目合并，体积较大，按需使用</td></tr>
-            <tr><td>实时数据 API</td><td><code>https://api.hgu.life/v1/public/</code></td><td>食堂窗口 / 菜品、驿站网点、校历、地图图层；<a href="https://api.hgu.life/v1/meta" target="_blank" rel="noopener">/v1/meta</a> 可看清单</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <h2>说明</h2>
-      <div class="note">
-        <p style="margin:0 0 8px"><b>非官方项目。</b>内容由学生整理与复核，不是河北地质大学官方发布；涉及正式手续、政策、时间节点，请以学校官网、官方公众号和辅导员通知为准。</p>
-        <p style="margin:0"><b>来源如实标注。</b>每条条目都写明依据：来自官网 / 官方通知的直接给官方链接，属学生经验的明确标注「非官方口径」。内容采用 CC BY-SA 4.0 许可，欢迎纠错与补充。</p>
+      <div class="ai-card">
+        <div><span class="ai-kicker">AI</span><h2 class="ai-title">把知识库交给 AI</h2></div>
+        <div class="ai-actions"><a class="download-link" href="/hgu-know-it-all.md" download>下载 Skill</a><button class="copy-button" type="button" data-copy="请先阅读我给你的《河地大万事通》Skill 文件（hgu-know-it-all.md），严格按里面的规则查询和回答；回答时不要给知识库链接，只给官方来源或注明非官方来源。我的问题是：">复制开场白</button></div>
       </div>
     </div>
   </section>
 </main>
-
-<footer>
-  <div class="wrap foot-in">
-    <div>河地大万事通（HGU Know-It-All）· 非官方校园知识库 · 更新于 ${esc(latestDate || latestDate)}</div>
-    <div class="foot-links">
-      <a href="/hgu-know-it-all.md">下载 Skill</a>
-      <a href="/llms.txt">llms.txt</a>
-      <a href="/api/entries.json">entries.json</a>
-      <a href="https://github.com/Creepermcr/hgu-know-it-all-skill" target="_blank" rel="noopener">GitHub</a>
-    </div>
-  </div>
-</footer>
-
+<footer class="footer"><div class="wrap foot-in"><span>河地大万事通 · 非官方</span><div class="foot-links"><a href="/llms.txt">知识目录</a><a href="/api/entries.json">JSON</a><a href="https://github.com/Creepermcr/hgu-know-it-all-skill" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div></footer>
+<script type="application/json" id="entry-index">${entryIndexJson}</script>
 <script>
-(function(){
-  function fallbackCopy(text){
-    var ta=document.createElement('textarea');
-    ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';
-    document.body.appendChild(ta);ta.select();
-    var ok=false;try{ok=document.execCommand('copy');}catch(e){}
-    document.body.removeChild(ta);return ok;
+(() => {
+  'use strict';
+  const indexElement = document.getElementById('entry-index');
+  const searchInput = document.getElementById('entry-search');
+  const resultList = document.getElementById('search-results');
+  const resultCount = document.getElementById('result-count');
+  const filterButtons = Array.from(document.querySelectorAll('[data-filter]'));
+  const entries = indexElement ? JSON.parse(indexElement.textContent) : [];
+  const categoryLabels = ${JSON.stringify(Object.fromEntries(CATS.map(([key, label]) => [key, label])))};
+  let selectedCategory = 'all';
+  const normalize = (value) => String(value || '').toLocaleLowerCase('zh-CN').replace(/[\\s\\p{P}\\p{S}]/gu, '');
+
+  function renderResults() {
+    const query = normalize(searchInput.value.trim());
+    const matching = entries.filter((entry) => {
+      if (selectedCategory !== 'all' && entry.category !== selectedCategory) return false;
+      if (!query) return true;
+      return normalize([entry.title, entry.summary, ...(entry.tags || [])].join(' ')).includes(query);
+    });
+    const display = query ? matching.slice(0, 6) : matching.slice(0, 4);
+    resultList.replaceChildren();
+    resultCount.textContent = query
+      ? (matching.length ? matching.length + ' 条结果' : '没有结果')
+      : selectedCategory === 'all' ? '最近更新' : (categoryLabels[selectedCategory] || '校园') + ' · ' + matching.length + ' 条';
+
+    if (!display.length) {
+      const empty = document.createElement('p');
+      empty.className = 'empty-results';
+      empty.textContent = '没有找到内容';
+      resultList.append(empty);
+      return;
+    }
+
+    const fragment = document.createDocumentFragment();
+    for (const entry of display) {
+      const link = document.createElement('a');
+      link.className = 'result-item';
+      link.href = entry.path;
+      link.setAttribute('role', 'listitem');
+      const title = document.createElement('span');
+      title.className = 'result-title';
+      title.textContent = entry.title;
+      const summary = document.createElement('span');
+      summary.className = 'result-summary';
+      summary.textContent = String(entry.summary || '').replace(/\\s+/g, ' ').slice(0, 145);
+      const meta = document.createElement('span');
+      meta.className = 'result-meta';
+      meta.textContent = categoryLabels[entry.category] || entry.category;
+      link.append(title, summary, meta);
+      fragment.append(link);
+    }
+    resultList.append(fragment);
   }
-  function flash(btn){
-    var old=btn.textContent;btn.textContent='已复制 ✓';btn.classList.add('copy-ok');
-    setTimeout(function(){btn.textContent=old;btn.classList.remove('copy-ok');},1600);
-  }
-  var btns=document.querySelectorAll('[data-copy]');
-  for(var i=0;i<btns.length;i++){
-    btns[i].addEventListener('click',function(){
-      var text=this.getAttribute('data-copy');
-      var self=this;
-      if(navigator.clipboard&&navigator.clipboard.writeText){
-        navigator.clipboard.writeText(text).then(function(){flash(self);},function(){if(fallbackCopy(text))flash(self);});
-      }else if(fallbackCopy(text)){flash(self);}
+
+  searchInput.addEventListener('input', renderResults);
+  for (const button of filterButtons) {
+    button.addEventListener('click', () => {
+      selectedCategory = button.dataset.filter;
+      for (const chip of filterButtons) chip.setAttribute('aria-pressed', String(chip === button));
+      renderResults();
     });
   }
+  for (const button of document.querySelectorAll('.category-tile')) {
+    button.addEventListener('click', () => {
+      const categoryButton = filterButtons.find((chip) => chip.dataset.filter === button.dataset.category);
+      if (!categoryButton) return;
+      selectedCategory = button.dataset.category;
+      for (const chip of filterButtons) chip.setAttribute('aria-pressed', String(chip === categoryButton));
+      searchInput.value = '';
+      renderResults();
+      document.getElementById('lookup').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'center' });
+      searchInput.focus({ preventScroll: true });
+    });
+  }
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && document.activeElement === searchInput) {
+      searchInput.value = '';
+      selectedCategory = 'all';
+      for (const chip of filterButtons) chip.setAttribute('aria-pressed', String(chip.dataset.filter === 'all'));
+      renderResults();
+      searchInput.blur();
+    }
+  });
+  function fallbackCopy(text) {
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    textarea.setAttribute('readonly', '');
+    textarea.style.cssText = 'position:fixed;top:0;left:-9999px;opacity:0';
+    document.body.append(textarea);
+    textarea.select();
+    let successful = false;
+    try { successful = document.execCommand('copy'); } catch {}
+    textarea.remove();
+    return successful;
+  }
+  for (const button of document.querySelectorAll('[data-copy]')) {
+    button.addEventListener('click', async () => {
+      const originalText = button.textContent;
+      const text = button.dataset.copy || '';
+      let successful = false;
+      try {
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(text);
+          successful = true;
+        } else successful = fallbackCopy(text);
+      } catch { successful = fallbackCopy(text); }
+      if (!successful) { button.textContent = '复制失败'; return; }
+      button.textContent = '已复制 ✓';
+      button.classList.add('copy-ok');
+      window.setTimeout(() => { button.textContent = originalText; button.classList.remove('copy-ok'); }, 1700);
+    });
+  }
+  renderResults();
 })();
 </script>
 </body>
@@ -437,7 +412,7 @@ footer{padding:34px 0 46px;border-top:1px solid var(--border);color:var(--muted)
 
 fs.mkdirSync(outDir, { recursive: true });
 fs.writeFileSync(path.join(outDir, 'index.html'), html, 'utf8');
-console.log(`[site] wrote index.html entries=${entries.length} depts=${depts.size} tags=${tags.size}`);
+console.log(`[site] wrote index.html entries=${entries.length} depts=${depts.size}`);
 
 // 复制 public/ 静态资源（favicon 等）
 const publicDir = path.join(repoRoot, 'public');
