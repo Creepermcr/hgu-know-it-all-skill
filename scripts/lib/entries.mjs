@@ -30,7 +30,7 @@ export function loadEntries(contentDir) {
       const st = fs.statSync(abs);
       if (st.isDirectory()) {
         walk(abs);
-      } else if (name.endsWith('.md') && !name.startsWith('_')) {
+      } else if (name.endsWith('.md') && !name.startsWith('_') && !(dir === root && name === 'index.md')) {
         files.push(abs);
       }
     }

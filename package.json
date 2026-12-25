@@ -4,15 +4,15 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build && node scripts/export-ai.mjs --out dist",
-    "build:preview": "astro build && node scripts/export-ai.mjs --out dist --include-drafts",
-    "preview": "astro preview",
+    "dev": "vitepress dev",
+    "build": "vitepress build && node scripts/export-ai.mjs --out .vitepress/dist",
+    "build:preview": "vitepress build && node scripts/export-ai.mjs --out .vitepress/dist --include-drafts",
+    "preview": "vitepress preview",
     "validate": "node scripts/validate-entries.mjs",
     "export:ai": "node scripts/export-ai.mjs"
   },
-  "dependencies": {
-    "@astrojs/starlight": "^0.43.4",
-    "astro": "^7.5.3"
+  "devDependencies": {
+    "vitepress": "^1.6.4",
+    "vitepress-markdown-timeline": "^1.2.2"
   }
 }
