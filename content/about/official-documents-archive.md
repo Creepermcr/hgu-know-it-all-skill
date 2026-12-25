@@ -14,14 +14,14 @@ audience:
   - "all"
 dept: "河北地质大学"
 updated_at: 2026-12-24
-source_url: "https://github.com/Creepermcr/maphgu-knowledgebase/tree/main/official"
+source_url: "https://github.com/Creepermcr/hgu-know-it-all-skill/tree/main/official"
 verified_by: "灵宇"
 status: reviewed
 ---
 
 ## 结论
 
-`maphgu-knowledgebase` 仓库的 `official/` 分区收录了河北地质大学主站及学院、部门官网的 **2306 篇官方文档**，覆盖 **42 个站点**、归档 **1285 个附件**。每篇均标明原链接、发布单位、栏目与采集日期，有原链接的给原链接，无原链接的标出处。
+`hgu-know-it-all-skill` 仓库的 `official/` 分区收录了河北地质大学主站及学院、部门官网的 **2306 篇官方文档**，覆盖 **42 个站点**、归档 **1285 个附件**。每篇均标明原链接、发布单位、栏目与采集日期，有原链接的给原链接，无原链接的标出处。
 
 ## 说明
 
@@ -33,6 +33,6 @@ status: reviewed
 
 ## 依据
 
-- 官方文档归档库：`https://github.com/Creepermcr/maphgu-knowledgebase/tree/main/official`（总索引 `official/INDEX.md`，元数据 `official/manifest.json`）。
+- 官方文档归档库：`https://github.com/Creepermcr/hgu-know-it-all-skill/tree/main/official`（总索引 `official/INDEX.md`，元数据 `official/manifest.json`）。
 - 原始来源：河北地质大学主站 <https://www.hgu.edu.cn/> 及 `zzjg.htm` 所列各学院、各部门官网，逐篇 `source_url` 见归档条目。
 - 复核：灵宇于 2026-12-24 核验归档范围与脱敏口径。
