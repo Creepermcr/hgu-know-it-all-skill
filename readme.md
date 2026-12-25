@@ -1,3 +1,5 @@
+<p align="center"><img src="public/icon.png" alt="河地大万事通" width="150"></p>
+
 # 河地大万事通 · HGU Know-It-All Skill
 
 把河北地质大学校园里的 110 条校务与生活知识，打包成**一份 Markdown Skill**。下载后丢给任何问答 AI，它就知道怎么查：先查库，再回答；官方来源给官方链接，学生经验如实说明非官方；查不到就直说，不编造。
