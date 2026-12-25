@@ -15,7 +15,6 @@ updated_at: 2026-12-24
 verified_by: "灵宇"
 status: reviewed
 related:
-  - preparation-daily-supplies
   - freshman-onboarding-system
 ---
 

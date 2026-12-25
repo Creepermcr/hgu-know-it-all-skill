@@ -49,7 +49,7 @@ const latest = entries
   .sort()
   .pop();
 const today = new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10);
-const version = latest || today;
+const version = latest && latest > today ? latest : today;
 
 const lines = [];
 lines.push('---');
