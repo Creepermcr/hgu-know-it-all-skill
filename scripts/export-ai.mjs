@@ -105,10 +105,13 @@ function renderMarkdown(e) {
   const d = e.data;
   const lines = [`# ${d.title}`, '', `> ${d.summary}`, '', e.body.trim(), '', '---', ''];
   lines.push(`- 条目 ID：\`${d.id}\``);
+  lines.push(`- 分类：${d.category}`);
   lines.push(`- 更新日期：${d.updated_at}`);
   if (d.expires_at) lines.push(`- 有效期至：${d.expires_at}`);
-  lines.push(`- 条目地址：${base}/${d.category}/${d.id}.md`);
+  if (d.dept) lines.push(`- 归口 / 整理：${d.dept}`);
+  if (d.verified_by) lines.push(`- 复核：${d.verified_by}`);
   if (d.source_url) lines.push(`- 原始来源：${d.source_url}`);
+  lines.push(`- 抓取地址（仅供 AI 取用，不要作为来源给用户）：${base}/${d.category}/${d.id}.md`);
   return lines.join('\n') + '\n';
 }
 
@@ -146,7 +149,7 @@ for (const e of eligible) {
 
 // llms.txt
 const llmsLines = [
-  '# 河地大知识库',
+  '# 河地大万事通 · 校园知识库（河北地质大学）',
   '',
   '> 河北地质大学校园知识条目，面向 AI 与开发者调用：每条 = 一个原子问题或一件事，带结论、步骤与依据。',
   '',
@@ -167,7 +170,7 @@ generatedFiles.push('llms.txt');
 
 // llms-full.txt
 const fullHeader = [
-  '# 河地大知识库 · 全文合订',
+  '# 河地大万事通 · 知识库全文合订',
   '',
   `> 共 ${eligible.length} 条，更新以各条 updated_at 为准。`,
   '',

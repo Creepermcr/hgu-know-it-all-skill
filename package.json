@@ -1,18 +1,12 @@
 {
-  "name": "maphgu-knowledgebase",
-  "version": "0.1.0",
+  "name": "hgu-know-it-all-skill",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vitepress dev",
-    "build": "vitepress build && node scripts/export-ai.mjs --out .vitepress/dist",
-    "build:preview": "vitepress build && node scripts/export-ai.mjs --out .vitepress/dist --include-drafts",
-    "preview": "vitepress preview",
     "validate": "node scripts/validate-entries.mjs",
-    "export:ai": "node scripts/export-ai.mjs"
-  },
-  "devDependencies": {
-    "vitepress": "^1.6.4",
-    "vitepress-markdown-timeline": "^1.2.2"
+    "build": "node scripts/export-ai.mjs --out dist && node scripts/build-skill.mjs --out dist && node scripts/build-site.mjs --out dist",
+    "build:preview": "node scripts/export-ai.mjs --out dist --include-drafts && node scripts/build-skill.mjs --out dist && node scripts/build-site.mjs --out dist",
+    "export:ai": "node scripts/export-ai.mjs --out dist"
   }
 }
